@@ -1,0 +1,4499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora FIES — Revisão Contratual &amp; Desenrola | Mota Neto Sistemas Inteligentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta Tech Bandeira do Brasil (Dark Mode Padrão) */
+      --br-blue-deep: #001B52;
+      --br-blue: #2563EB;
+      --br-blue-bright: #60A5FA;
+      --br-green: #10B981;
+      --br-green-bright: #34D399;
+      --br-green-deep: #059669;
+      --br-yellow: #FACC15;
+      --br-yellow-deep: #EAB308;
+      --br-yellow-glow: rgba(250, 204, 21, 0.22);
+
+      /* Semantic Surface Tokens — 3-Tier Figure-Ground Hierarchy (Dark) */
+      --bg-app: #050B16;
+      --bg-topbar: rgba(8, 16, 32, 0.92);
+      --bg-surface: #0D1729;
+      --bg-surface-2: #122038;
+      --bg-surface-3: #172845;
+      --bg-input: #081020;
+      --bg-input-disabled: #0D1628;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --heading-color: #F1F5F9;
+
+      /* Highlight Rows (Dark) */
+      --hl-green-bg: rgba(16, 185, 129, 0.11);
+      --hl-green-border: rgba(52, 211, 153, 0.30);
+      --hl-green-text: #34D399;
+      --hl-gold-bg: rgba(250, 204, 21, 0.09);
+      --hl-gold-border: rgba(250, 204, 21, 0.30);
+      --hl-gold-text: #FDE047;
+      --hl-navy-bg: linear-gradient(135deg, #0B2559 0%, #1D4ED8 100%);
+      --hl-navy-text: #FFFFFF;
+      --hl-navy-val: #FDE047;
+      --hl-danger-bg: rgba(239, 68, 68, 0.13);
+      --hl-danger-border: rgba(248, 113, 113, 0.34);
+      --hl-danger-text: #FCA5A5;
+      --hl-warn-bg: rgba(245, 158, 11, 0.12);
+      --hl-warn-border: rgba(251, 191, 36, 0.34);
+      --hl-warn-text: #FDE68A;
+
+      /* Legacy Aliases */
+      --navy-950: #040914;
+      --navy-900: #0B1933;
+      --navy-800: #132A54;
+      --navy-700: #3B82F6;
+      --gold-600: #EAB308;
+      --gold-500: #FACC15;
+      --gold-400: #FDE047;
+      --gold-100: rgba(250, 204, 21, 0.13);
+      --emerald-700: #34D399;
+      --emerald-600: #10B981;
+      --emerald-100: rgba(16, 185, 129, 0.18);
+      --emerald-50: rgba(16, 185, 129, 0.1);
+      --crimson-700: #F87171;
+      --crimson-100: rgba(239, 68, 68, 0.18);
+      --slate-900: #F8FAFC;
+      --slate-700: #CBD5E1;
+      --slate-600: #94A3B8;
+      --slate-500: #94A3B8;
+      --slate-300: rgba(148, 163, 184, 0.28);
+      --slate-200: rgba(148, 163, 184, 0.16);
+      --slate-100: #16243D;
+      --slate-50: #0B1426;
+      --white: #0D1729;
+
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px -2px rgba(2, 6, 23, 0.45);
+      --shadow-md: 0 12px 28px -8px rgba(2, 6, 23, 0.65);
+    }
+
+    body.theme-light {
+      --bg-app: #EEF3F9;
+      --bg-topbar: rgba(0, 32, 96, 0.97);
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F8FAFC;
+      --bg-surface-3: #F1F5F9;
+      --bg-input: #FFFFFF;
+      --bg-input-disabled: #F1F5F9;
+      --border-subtle: #DDE5F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --heading-color: #002776;
+
+      --hl-green-bg: #ECFDF5;
+      --hl-green-border: #A7F3D0;
+      --hl-green-text: #047857;
+      --hl-gold-bg: #FEFCE8;
+      --hl-gold-border: #FDE047;
+      --hl-gold-text: #A16207;
+      --hl-navy-bg: linear-gradient(135deg, #002776 0%, #1D4ED8 100%);
+      --hl-navy-text: #FFFFFF;
+      --hl-navy-val: #FDE047;
+      --hl-danger-bg: #FEF2F2;
+      --hl-danger-border: #FECACA;
+      --hl-danger-text: #B91C1C;
+      --hl-warn-bg: #FFFBEB;
+      --hl-warn-border: #FDE68A;
+      --hl-warn-text: #92400E;
+
+      --navy-950: #001B52;
+      --navy-900: #002776;
+      --navy-800: #1D4ED8;
+      --navy-700: #2563EB;
+      --gold-600: #CA8A04;
+      --gold-500: #EAB308;
+      --gold-400: #FACC15;
+      --gold-100: #FEF9C3;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #D1FAE5;
+      --emerald-50: #ECFDF5;
+      --crimson-700: #B91C1C;
+      --crimson-100: #FEE2E2;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #DDE5F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+
+      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 24px -6px rgba(0, 39, 118, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      background-image:
+        radial-gradient(ellipse 70% 35% at 15% -12%, rgba(16, 185, 129, 0.08), transparent 60%),
+        radial-gradient(ellipse 65% 35% at 88% -10%, rgba(37, 99, 235, 0.10), transparent 60%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    body.theme-light {
+      background-image:
+        radial-gradient(ellipse 70% 30% at 12% -8%, rgba(16, 185, 129, 0.05), transparent 55%),
+        radial-gradient(ellipse 70% 30% at 90% -8%, rgba(37, 99, 235, 0.06), transparent 55%);
+    }
+
+    /* Header (Proximidade: Marca à esquerda, Ações Globais + Tema agrupados à direita) */
+    .topbar {
+      background: var(--bg-topbar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFFFF;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--br-green) 0%, var(--br-yellow) 50%, var(--br-blue) 100%) 1;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 22px rgba(2, 6, 23, 0.30);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #009C3B 0%, #FACC15 55%, #002776 100%);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #FFFFFF;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-monogram span {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      background: #071226;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      min-width: 0;
+    }
+
+    .brand-firm {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #FDE047;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.18);
+      margin: 0 2px;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--br-yellow);
+      color: #FDE047;
+    }
+
+    /* Botões Uniformes (Semelhança: mesma altura e ritmo para ações irmãs) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: #061021;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.28);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.20);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .btn-whatsapp {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+
+    .btn-whatsapp:hover {
+      background: #059669;
+      color: #FFFFFF;
+      border-color: #10B981;
+    }
+
+    .btn-subtle {
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+      height: 32px;
+      padding: 0 11px;
+      font-size: 0.77rem;
+    }
+
+    .btn-subtle:hover {
+      background: var(--bg-surface-3);
+      color: var(--text-primary);
+      border-color: var(--br-blue-bright);
+    }
+
+    .btn-subtle.active {
+      background: var(--br-blue);
+      color: #FFFFFF;
+      border-color: var(--br-blue);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 32px;
+    }
+
+    /* Client Metadata Bar (Focado exclusivamente no contexto do cliente/processo) */
+    .client-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .client-bar-header {
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.16s ease;
+    }
+
+    .client-bar-header:hover {
+      background: var(--bg-surface-3);
+    }
+
+    .client-bar-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .client-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .client-bar-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .client-bar.open .client-bar-header {
+      border-bottom-color: var(--border-subtle);
+    }
+
+    .client-bar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chevron {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .client-bar-body {
+      display: none;
+      padding: 16px 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .client-bar.open .client-bar-body {
+      display: grid;
+    }
+
+    /* KPI Hero Strip (Resumo Executivo com Semântica Consistente) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--br-blue);
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card.kpi-emerald::before { background: linear-gradient(90deg, var(--br-green), var(--br-green-bright)); }
+    .kpi-card.kpi-gold::before { background: linear-gradient(90deg, var(--br-yellow-deep), var(--br-yellow)); }
+    .kpi-card.kpi-navy::before { background: linear-gradient(90deg, var(--br-blue), var(--br-blue-bright)); }
+    .kpi-card.kpi-result::before { background: linear-gradient(90deg, var(--br-blue-bright), var(--br-green-bright)); }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      line-height: 1.3;
+      min-height: 2.5em;
+      display: flex;
+      align-items: flex-start;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.24rem, 1.55vw, 1.5rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin: 2px 0;
+    }
+
+    .kpi-value.positive { color: var(--br-green-bright); }
+    body.theme-light .kpi-value.positive { color: var(--emerald-600); }
+    .kpi-value.highlight { color: var(--br-yellow); }
+    body.theme-light .kpi-value.highlight { color: #B45309; }
+    .kpi-value.net-result { color: var(--br-blue-bright); }
+    body.theme-light .kpi-value.net-result { color: var(--heading-color); }
+    .kpi-value.credit { color: var(--br-green-bright); }
+    body.theme-light .kpi-value.credit { color: var(--emerald-700); }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      line-height: 1.3;
+      min-height: 2.4em;
+      display: flex;
+      align-items: flex-end;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Stepper Navigation (Continuidade: Trilho contínuo 1 -> 2 -> 3 -> 4 ligado ao painel) */
+    .stepper-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stepper-nav {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    /* Trilho horizontal contínuo ligando os círculos 1-4 */
+    .stepper-nav::before {
+      content: "";
+      position: absolute;
+      top: 25px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 2px;
+      background: var(--border-strong);
+      z-index: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 10px 10px 12px;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-surface-2);
+      color: var(--text-secondary);
+      border: 2px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      box-shadow: 0 0 0 4px var(--bg-surface);
+    }
+
+    .step-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--border-subtle);
+    }
+
+    .tab-btn:hover .step-circle {
+      border-color: var(--br-blue-bright);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-2);
+      border-color: var(--gold-500);
+      box-shadow: 0 6px 18px -6px rgba(250, 204, 21, 0.22);
+    }
+
+    body.theme-light .tab-btn.active {
+      background: #FEFCE8;
+      border-color: var(--gold-500);
+    }
+
+    .tab-btn.active .step-circle {
+      background: var(--br-blue-deep);
+      color: var(--br-yellow);
+      border-color: var(--br-yellow);
+      box-shadow: 0 0 0 4px var(--bg-surface-2), 0 0 0 6px var(--br-yellow-glow);
+    }
+
+    body.theme-light .tab-btn.active .step-circle {
+      box-shadow: 0 0 0 4px #FEFCE8, 0 0 0 6px rgba(234, 179, 8, 0.24);
+    }
+
+    .tab-btn.active .step-title {
+      color: var(--text-primary);
+    }
+
+    .tab-badge {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface-3);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--gold-500);
+      color: #061021;
+      border-color: transparent;
+    }
+
+    /* Sections & Cards */
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface-2);
+    }
+
+    .card-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 18px 20px;
+    }
+
+    /* Form Clusters (Proximidade + Fechamento) */
+    .form-cluster {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+
+    .form-cluster:last-child {
+      margin-bottom: 0;
+    }
+
+    .cluster-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--br-blue-bright);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    body.theme-light .cluster-title {
+      color: var(--heading-color);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 14px;
+    }
+
+    .form-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .auto-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--br-blue-bright);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    body.theme-light .auto-pill {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+
+    .retro-shortcuts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .retro-shortcuts-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .retro-shortcuts .btn-subtle {
+      height: 27px;
+      padding: 0 9px;
+      font-size: 0.72rem;
+    }
+
+    /* Step Footer Navigation (Continuidade entre etapas) */
+    .step-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--br-blue-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+    }
+
+    input:disabled, select:disabled {
+      background: var(--bg-input-disabled);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+      cursor: not-allowed;
+    }
+
+    .input-prefix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix {
+      position: absolute;
+      left: 11px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-prefix-wrap input {
+      padding-left: 35px;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-suffix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-suffix-wrap input {
+      padding-right: 32px;
+    }
+
+    /* Toggle Switch & Nested Panel (Fechamento: borda sólida sutil em vez de tracejada) */
+    .override-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .nested-subpanel {
+      background: var(--bg-surface);
+      padding: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--br-blue);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Result Rows (Figura-Fundo nítido entre rótulo, valor e destaque final) */
+    .data-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .data-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      gap: 12px;
+    }
+
+    .data-row.highlight-green {
+      background: var(--hl-green-bg);
+      border-color: var(--hl-green-border);
+      font-weight: 700;
+    }
+
+    .data-row.highlight-navy {
+      background: var(--hl-navy-bg);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: var(--hl-navy-text);
+      font-weight: 700;
+      padding: 12px 14px;
+    }
+
+    .data-row.highlight-gold {
+      background: var(--hl-gold-bg);
+      border-color: var(--hl-gold-border);
+      font-weight: 700;
+    }
+
+    .data-row.highlight-danger {
+      background: var(--hl-danger-bg);
+      border-color: var(--hl-danger-border);
+      color: var(--hl-danger-text);
+      font-weight: 700;
+    }
+
+    .data-label {
+      color: inherit;
+      font-weight: 500;
+    }
+
+    .data-row.highlight-green .data-label,
+    .data-row.highlight-navy .data-label,
+    .data-row.highlight-gold .data-label {
+      font-weight: 700;
+    }
+
+    .data-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .data-row.highlight-green .data-val { color: var(--hl-green-text); }
+    .data-row.highlight-gold .data-val { color: var(--hl-gold-text); }
+    .data-row.highlight-navy .data-val { color: var(--hl-navy-val); font-size: 1.03rem; }
+
+    /* Subsections */
+    .sub-heading {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--br-blue-bright);
+      margin: 18px 0 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    body.theme-light .sub-heading {
+      color: var(--heading-color);
+    }
+
+    .sub-heading:first-child {
+      margin-top: 0;
+    }
+
+    /* Callouts & Legal Notes (Fechamento completo em vez de borda parcial) */
+    .alert {
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .alert-info {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #BFDBFE;
+    }
+
+    body.theme-light .alert-info {
+      background: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1E3A8A;
+    }
+
+    .alert-warning {
+      background: var(--hl-warn-bg);
+      border: 1px solid var(--hl-warn-border);
+      color: var(--hl-warn-text);
+    }
+
+    .alert-success {
+      background: var(--hl-green-bg);
+      border: 1px solid var(--hl-green-border);
+      color: var(--hl-green-text);
+    }
+
+    .legal-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold-500);
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      margin-top: 16px;
+    }
+
+    .legal-box h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-400);
+      margin-bottom: 7px;
+    }
+
+    body.theme-light .legal-box h4 {
+      color: var(--heading-color);
+    }
+
+    .legal-box ul {
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-green { background: var(--hl-green-bg); color: var(--hl-green-text); border: 1px solid var(--hl-green-border); }
+    .badge-red { background: var(--hl-danger-bg); color: var(--hl-danger-text); border: 1px solid var(--hl-danger-border); }
+    .badge-gold { background: var(--hl-gold-bg); color: var(--hl-gold-text); border: 1px solid var(--hl-gold-border); }
+    .badge-navy { background: rgba(37, 99, 235, 0.18); color: var(--br-blue-bright); border: 1px solid rgba(96, 165, 250, 0.35); }
+    body.theme-light .badge-navy { background: #E0E7FF; color: var(--navy-900); border-color: transparent; }
+
+    /* Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Preset cards for Seguro Prestamista */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .preset-card {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      background: var(--bg-surface);
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .preset-card:hover {
+      border-color: var(--br-blue-bright);
+      background: var(--bg-surface-3);
+    }
+
+    .preset-card.selected {
+      border-color: var(--gold-500);
+      background: var(--hl-gold-bg);
+    }
+
+    .preset-card-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .preset-card-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--hl-green-text);
+      margin-top: 4px;
+    }
+
+    .preset-card-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 22px;
+    }
+
+    /* Print Header (hidden on screen) */
+    .print-only-header {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col, .chart-grid { grid-template-columns: 1fr; }
+      .stepper-nav { grid-template-columns: repeat(2, 1fr); }
+      .stepper-nav::before { display: none; }
+      .client-bar-body { grid-template-columns: repeat(2, 1fr); }
+      .form-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 14px; }
+      .stepper-nav, .kpi-grid, .form-grid, .form-grid.cols-3, .preset-grid, .client-bar-body { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 12px 14px; }
+      .brand { flex-wrap: wrap; }
+      .brand-title { text-align: center; }
+      .topbar-divider { display: none; }
+      .topbar-actions { justify-content: center; }
+    }
+
+    /* Print / PDF Styles (Parecer Executivo) */
+    .print-sheet {
+      display: none;
+    }
+
+    .report-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 20, 38, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .report-modal-backdrop.open {
+      display: flex;
+    }
+
+    .report-modal {
+      background: #FFFFFF;
+      color: #0F172A;
+      width: min(940px, 100%);
+      max-height: 92vh;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 60px rgba(2, 6, 23, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .report-modal-bar {
+      background: linear-gradient(135deg, #001B52 0%, #002776 100%);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #FACC15;
+    }
+
+    .report-modal-body {
+      overflow-y: auto;
+      padding: 26px 30px;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    /* Executive Sheet Typography (sempre fundo papel branco) */
+    .exec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5px solid #002776;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .exec-brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #002776;
+    }
+
+    .exec-doc-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #A16207;
+      margin-top: 2px;
+    }
+
+    .exec-meta-right {
+      text-align: right;
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .exec-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px 14px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .exec-info-item-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748B;
+      font-weight: 700;
+    }
+
+    .exec-info-item-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 1px;
+    }
+
+    .exec-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .exec-kpi {
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid var(--navy-900);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+
+    .exec-kpi.green { border-top-color: var(--emerald-600); }
+    .exec-kpi.gold { border-top-color: var(--gold-500); }
+
+    .exec-kpi-l {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748B;
+    }
+
+    .exec-kpi-v {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-top: 2px;
+    }
+
+    .exec-kpi-v.green { color: #15803D; }
+
+    .exec-kpi-s {
+      font-size: 0.68rem;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    .exec-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .exec-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+
+    .exec-box-head {
+      background: #F1F5F9;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #002776;
+      border-bottom: 1px solid #CBD5E1;
+    }
+
+    .exec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    .exec-table td {
+      padding: 5px 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .exec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .exec-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #0F172A;
+    }
+
+    .exec-table tr.exec-hl-green td {
+      background: #F0FDF4;
+      color: #15803D;
+      font-weight: 700;
+    }
+
+    .exec-table tr.exec-hl-green td:last-child {
+      color: #15803D;
+    }
+
+    .exec-table tr.exec-hl-navy td {
+      background: #0B1E36;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .exec-table tr.exec-hl-navy td:last-child {
+      color: #DFB451;
+    }
+
+    .exec-charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .exec-chart-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .exec-chart-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #002776;
+      margin-bottom: 6px;
+    }
+
+    .exec-legal-foot {
+      border-top: 1px solid #CBD5E1;
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+
+      body {
+        background: #FFFFFF;
+        color: #000000;
+        font-size: 11px;
+      }
+
+      .topbar, .nav-tabs, .no-print, .screen-only, .report-modal-backdrop {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .print-sheet {
+        display: block !important;
+      }
+    }
+
+    /* Saved Cases Drawer & Toast */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 20, 38, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cases-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(480px, 100vw);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-left: 1px solid var(--border-subtle);
+      z-index: 100;
+      box-shadow: -8px 0 32px rgba(2, 6, 23, 0.45);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cases-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #001B52, #002776);
+      color: #FFFFFF;
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--br-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .drawer-sub {
+      font-size: 0.76rem;
+      color: #FDE047;
+    }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .drawer-save-box {
+      padding: 16px 20px;
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-save-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .drawer-save-row input {
+      flex: 1;
+    }
+
+    .drawer-search {
+      padding: 12px 20px 8px;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .case-card {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background: var(--bg-surface-2);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .case-card:hover {
+      border-color: var(--br-blue-bright);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-card.active-case {
+      border-color: var(--gold-500);
+      background: var(--hl-gold-bg);
+    }
+
+    .case-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .case-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .case-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+    }
+
+    .case-metric-label {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+
+    .case-metric-val {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .case-metric-val.green {
+      color: var(--hl-green-text);
+    }
+
+    .case-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-case {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-case:hover {
+      background: var(--slate-100);
+      color: var(--text-primary);
+    }
+
+    .btn-case-primary {
+      background: var(--br-blue);
+      color: #FFFFFF;
+      border-color: var(--br-blue);
+    }
+
+    .btn-case-primary:hover {
+      background: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .btn-case-danger {
+      color: var(--hl-danger-text);
+      border-color: var(--hl-danger-border);
+      background: var(--hl-danger-bg);
+    }
+
+    .btn-case-danger:hover {
+      filter: brightness(1.1);
+    }
+
+    .drawer-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-surface-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-cases {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold-500);
+      color: var(--navy-950);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 120;
+      background: #0B1933;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-left: 4px solid #10B981;
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Schedule Table (Memória de Cálculo) */
+    .schedule-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .schedule-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .schedule-pill {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .schedule-pill strong {
+      color: var(--heading-color);
+    }
+
+    .table-scroll {
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 680px;
+    }
+
+    .calc-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #002776;
+      color: #FFFFFF;
+      text-align: right;
+      padding: 9px 10px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .calc-table thead th:first-child,
+    .calc-table tbody td:first-child {
+      text-align: center;
+    }
+
+    .calc-table tbody td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: right;
+      color: var(--text-secondary);
+    }
+
+    .calc-table tbody tr:nth-child(even) {
+      background: var(--bg-surface-2);
+    }
+
+    .calc-table tbody td.col-green {
+      color: var(--hl-green-text);
+      font-weight: 700;
+    }
+
+    @media print {
+      .table-scroll {
+        max-height: none;
+        overflow: visible;
+      }
+      #scheduleBodyWrap {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation, Brand & Global Workspace Actions -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-monogram"><span>MN</span></div>
+        <div class="brand-title">
+          <span class="brand-firm">Mota Neto Sistemas Inteligentes</span>
+          <span class="brand-sub">Calculadora Inteligente FIES · Revisão, Desenrola &amp; Superendividamento</span>
+        </div>
+      </div>
+
+      <div class="topbar-right no-print">
+        <div class="topbar-actions" aria-label="Ações Rápidas">
+          <button type="button" class="btn btn-outline-light" id="btnOpenCases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Casos Salvos</span>
+            <span class="count-pill" id="casesCountBadge">0</span>
+          </button>
+          <button type="button" class="btn btn-outline-light" id="btnReset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Restaurar Padrão</span>
+          </button>
+          <button type="button" class="btn btn-whatsapp" id="btnCopyWhatsapp" title="Copiar resumo formatado para WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Copiar WhatsApp</span>
+          </button>
+          <button type="button" class="btn btn-gold" id="btnPrintPdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Exportar / Imprimir PDF</span>
+          </button>
+        </div>
+
+        <span class="topbar-divider" aria-hidden="true"></span>
+
+        <button type="button" class="theme-toggle-btn" id="btnThemeToggle" title="Alternar entre Modo Escuro e Modo Claro">
+          <span id="themeToggleIcon">☀️</span>
+          <span id="themeToggleLabel">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Client Identification Bar (Dedicada ao contexto do cliente/processo) -->
+    <section class="client-bar screen-only" id="clientBar">
+      <div class="client-bar-header" id="clientBarToggle">
+        <div class="client-bar-toggle">
+          <div class="client-bar-left">
+            <div class="client-bar-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Dados do Cliente / Processo
+            </div>
+            <span class="client-bar-hint" id="clientSummaryHint">Opcional · Preencha para personalizar o parecer em PDF</span>
+          </div>
+          <span class="chevron">Expandir ▾</span>
+        </div>
+      </div>
+      <div class="client-bar-body">
+        <div class="form-group">
+          <label for="cliNome">Nome do Cliente</label>
+          <input type="text" id="cliNome" placeholder="Ex.: Maria Clara Silva" />
+        </div>
+        <div class="form-group">
+          <label for="cliContrato">Nº Contrato / Processo</label>
+          <input type="text" id="cliContrato" placeholder="Ex.: 000.000.000-00 / FIES" />
+        </div>
+        <div class="form-group">
+          <label for="cliBanco">Agente Financeiro</label>
+          <select id="cliBanco">
+            <option value="Caixa Econômica Federal">Caixa Econômica Federal</option>
+            <option value="Banco do Brasil">Banco do Brasil</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cliAdvogado">Responsável Técnico</label>
+          <input type="text" id="cliAdvogado" value="Mota Neto Sistemas Inteligentes" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Global KPI Strip (4 cards principais com semântica consistente) -->
+    <section class="kpi-grid screen-only">
+      <div class="kpi-card kpi-navy">
+        <div class="kpi-label">Saldo Devedor Atual</div>
+        <div class="kpi-value" id="kpiSaldoAtual">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiTaxaInfo">Taxa contratual: 3,40% a.a.</div>
+      </div>
+      <div class="kpi-card kpi-emerald">
+        <div class="kpi-label">Economia Total (Juros + Desenrola)</div>
+        <div class="kpi-value positive" id="kpiEconomiaTotal">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiEconomiaPct">Redução de 0% sobre o saldo</div>
+      </div>
+      <div class="kpi-card kpi-gold">
+        <div class="kpi-label">Economia Anual nas Parcelas</div>
+        <div class="kpi-value highlight" id="kpiEconomiaAnual">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiReducaoMensalSub">Redução mensal: R$ 0,00/mês</div>
+      </div>
+      <div class="kpi-card kpi-result">
+        <div class="kpi-label">Novo Saldo Devedor Líquido</div>
+        <div class="kpi-value net-result" id="kpiSaldoLiquido">R$ 0,00</div>
+        <div class="kpi-sub" id="kpiSaldoLiquidoSub">Após revisão, Desenrola e seguro</div>
+      </div>
+    </section>
+
+    <!-- Stepper Contínuo de Etapas Numeradas (1 -> 2 -> 3 -> 4) -->
+    <div class="stepper-shell no-print">
+      <nav class="stepper-nav" role="tablist" aria-label="Etapas da Calculadora">
+        <button type="button" class="tab-btn active" data-tab="tab-revisao">
+          <span class="step-circle">1</span>
+          <span class="step-title">Revisão &amp; Desenrola</span>
+          <span class="tab-badge" id="badgeTab1">77%</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-seguro">
+          <span class="step-circle">2</span>
+          <span class="step-title">Seguro Prestamista</span>
+          <span class="tab-badge" id="badgeTab2">2x CDC</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-super">
+          <span class="step-circle">3</span>
+          <span class="step-title">Superendividamento</span>
+          <span class="tab-badge" id="badgeTab3">10% Renda</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-resumo">
+          <span class="step-circle">4</span>
+          <span class="step-title">Resumo &amp; Gráficos</span>
+          <span class="tab-badge">Relatório</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- =========================================================
+         TAB 1: REVISÃO CONTRATUAL (PRICE -> SIMPLES) + DESENROLA
+         ========================================================= -->
+    <section class="section-panel screen-only active" id="tab-revisao">
+      <div class="two-col">
+        <!-- Left: Inputs agrupados por proximidade semântica -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Dados do Contrato FIES</div>
+              <div class="card-subtitle">Substituição de Tabela Price por Juros Simples e Desconto DESENROLA FIES</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="desenrolaEligibilityAlert"></div>
+
+            <!-- Cluster 1: Identificação e Saldo -->
+            <div class="form-cluster">
+              <div class="cluster-title">Identificação e Saldo Base</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="anoContrato">Ano do Contrato FIES</label>
+                  <select id="anoContrato">
+                    <option value="2010">2010 (3,40% a.a.)</option>
+                    <option value="2011">2011 (3,40% a.a.)</option>
+                    <option value="2012">2012 (3,40% a.a.)</option>
+                    <option value="2013">2013 (3,40% a.a.)</option>
+                    <option value="2014" selected>2014 (3,40% a.a.)</option>
+                    <option value="2015-1">2015 · 1º Semestre (3,40% a.a.)</option>
+                    <option value="2015-2">2015 · 2º Semestre (6,50% a.a.)</option>
+                    <option value="2016">2016 (6,50% a.a.)</option>
+                    <option value="2017">2017 (6,50% a.a.)</option>
+                    <option value="2018">2018+ · Novo FIES (IPCA / 0%)</option>
+                    <option value="2020">2020 · Simulação (3,40% a.a.)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="dataAtual">Data de Referência</label>
+                  <input type="date" id="dataAtual" value="2026-10-27" />
+                </div>
+
+                <div class="form-group full">
+                  <label for="saldoDevedor">Saldo Devedor Atual</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="saldoDevedor" min="0" step="100" value="21000" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster 2: Enquadramento DESENROLA FIES -->
+            <div class="form-cluster">
+              <div class="cluster-title">Enquadramento DESENROLA FIES</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="situacaoContrato">Situação do Contrato</label>
+                  <select id="situacaoContrato">
+                    <option value="ADIMPLENTE">Adimplente / Em dia (12% à vista)</option>
+                    <option value="INADIMPLENTE_90">Inadimplente &gt; 90 dias (12% + perdão encargos)</option>
+                    <option value="INADIMPLENTE_360" selected>Inadimplente &gt; 360 dias (77% / 92%)</option>
+                    <option value="INADIMPLENTE_5ANOS">Inadimplente &gt; 5 anos (77% / 99%)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="cadUnico">CadÚnico / Auxílio Emergencial</label>
+                  <select id="cadUnico">
+                    <option value="NAO" selected>NÃO</option>
+                    <option value="SIM">SIM (Inscrito CadÚnico / Auxílio)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster 3: Parâmetros de Cálculo & Parcelamento -->
+            <div class="form-cluster">
+              <div class="cluster-title">Parâmetros de Juros &amp; Parcelamento</div>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="modoJuros">Metodologia de Juros <span class="auto-pill">Regra</span></label>
+                  <select id="modoJuros">
+                    <option value="REAL" selected>Financeiro Real (Price vs. Gauss / Simples)</option>
+                    <option value="PLANILHA_50">Expurgo 50% sobre Tabela Price Real</option>
+                    <option value="PLANILHA_EXATA">Fórmula da Planilha (Saldo × Taxa × 12 · 50%)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="prazoMaximo">Prazo Total / Máximo (meses)</label>
+                  <input type="number" id="prazoMaximo" min="12" max="240" step="1" value="180" />
+                </div>
+
+                <div class="form-group">
+                  <label for="parcelaMinima">Parcela Mínima (R$)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="parcelaMinima" min="50" step="10" value="200" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manual Overrides -->
+            <div class="override-box">
+              <div class="switch-row">
+                <span>Editar manualmente Taxa de Juros, Meses Pagos, Desconto ou Juros</span>
+                <label class="switch">
+                  <input type="checkbox" id="toggleManualContrato" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div id="manualContratoFields" style="display:none; margin-top:12px;">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="manualTaxa">Taxa Anual (% a.a.)</label>
+                    <div class="input-suffix-wrap">
+                      <input type="number" id="manualTaxa" min="0" max="50" step="0.1" value="3.4" />
+                      <span class="input-suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="manualMesesPagos">Meses Já Pagos</label>
+                    <input type="number" id="manualMesesPagos" min="0" max="240" step="1" value="5" />
+                  </div>
+                  <div class="form-group">
+                    <label for="manualDesconto">Desconto Desenrola (%)</label>
+                    <div class="input-suffix-wrap">
+                      <input type="number" id="manualDesconto" min="0" max="100" step="0.1" value="77" />
+                      <span class="input-suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="manualJurosPrice">Juros Tabela Price (R$, opcional)</label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix">R$</span>
+                      <input type="number" id="manualJurosPrice" min="0" step="10" placeholder="Auto" />
+                    </div>
+                  </div>
+                  <div class="form-group full">
+                    <label for="manualJurosSimples">Juros Simples (R$, opcional — se vazio usa metodologia acima)</label>
+                    <div class="input-prefix-wrap">
+                      <span class="input-prefix">R$</span>
+                      <input type="number" id="manualJurosSimples" min="0" step="10" placeholder="Auto" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Intermediate & Final Results -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Demonstrativo de Cálculos &amp; Resultados</div>
+              <div class="card-subtitle">Comparação Price vs. Juros Simples + Desconto Resolução CG-FIES nº 55/2023</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="sub-heading">
+              <span>Cálculos Intermediários</span>
+              <span class="badge badge-navy" id="badgeRegraTaxa" style="display:none;">3,40% a.a.</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Taxa de Juros do Contrato (a.a.)</span>
+                <span class="data-val" id="outTaxaJuros">3,40%</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Ano Início Estimado da Amortização</span>
+                <span class="data-val" id="outAnoInicio">2019</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Meses Já Pagos / Parcelas Restantes</span>
+                <span class="data-val" id="outMesesParcelas">5 pagos / 175 restantes</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Valor Base para Cálculo</span>
+                <span class="data-val" id="outValorBase">R$ 21.000,00</span>
+              </div>
+            </div>
+
+            <div class="sub-heading">
+              <span>Comparação de Juros (Price → Simples)</span>
+              <span class="badge badge-gold" id="badgeModoJuros">Método Gauss</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Total de Juros (Tabela Price)</span>
+                <span class="data-val" id="outJurosPrice">R$ 0,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Total de Juros (Juros Simples)</span>
+                <span class="data-val" id="outJurosSimples">R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">Economia em Juros (Expurgo Anatocismo)</span>
+                <span class="data-val" id="outEconomiaJuros">R$ 0,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Saldo Devedor após Juros Simples</span>
+                <span class="data-val" id="outSaldoAposJuros">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="sub-heading">
+              <span>Desconto DESENROLA FIES</span>
+              <span class="badge badge-green" id="badgeDescontoFaixa">Faixa 77%</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Percentual de Desconto Aplicado</span>
+                <span class="data-val" id="outPercentualDesconto">77,0%</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">Valor do Desconto DESENROLA</span>
+                <span class="data-val" id="outValorDesconto">R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-gold">
+                <span class="data-label">ECONOMIA TOTAL (Juros + Desenrola)</span>
+                <span class="data-val" id="outEconomiaTotal">R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-navy">
+                <span class="data-label">SALDO FINAL APÓS DESCONTOS</span>
+                <span class="data-val" id="outSaldoFinalDescontos">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="sub-heading">
+              <span>Quitação À Vista (Desenrola) vs. Parcelamento</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row highlight-green">
+                <span class="data-label">Quitação À Vista c/ Desconto DESENROLA</span>
+                <span class="data-val" id="outQuitacaoVista">R$ 0,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Parcelamento Pós-Descontos (Máx. <span id="outPrazoMaxTxt">180</span>x · Mín. R$ <span id="outParcMinTxt">200,00</span>)</span>
+                <span class="data-val" id="outQtdParcelas">0 parcelas</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Estrutura das Parcelas (c/ Residual se houver)</span>
+                <span class="data-val" id="outValorParcela">R$ 0,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Parcelamento Desenrola (até 150x · s/ desconto à vista)</span>
+                <span class="data-val" id="outParcelamento150x">150x de R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="legal-box">
+              <h4>Parâmetros Importantes (FIES / Desenrola)</h4>
+              <ul>
+                <li><strong>Contratos elegíveis (Desenrola):</strong> Contratos celebrados até 2017 em fase de amortização (Resolução CG-FIES nº 55/2023).</li>
+                <li><strong>Faixas oficiais:</strong> 12% à vista (adimplentes ou &gt;90d), 77% (&gt;360d sem CadÚnico), 92% (&gt;360d com CadÚnico/Auxílio) e 99% (&gt;5 anos atraso + CadÚnico).</li>
+                <li><strong>Parcelamento:</strong> Parcela mínima de R$ 200,00; prazo máximo de 180 meses (ou até 150x no Desenrola parcelado com perdão de 100% de juros e multas).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memória de Cálculo Mês a Mês (Price vs. Juros Simples) -->
+      <div class="card no-print">
+        <div class="card-header schedule-controls">
+          <div>
+            <div class="card-title">Memória de Cálculo Mês a Mês (Tabela Price vs. Juros Simples)</div>
+            <div class="card-subtitle">Evolução detalhada das parcelas restantes para anexar a pareceres ou petições</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-subtle" id="btnToggleSchedule">Mostrar Tabela Completa ▾</button>
+            <button type="button" class="btn btn-subtle" id="btnExportCsv">Exportar Memória (.csv)</button>
+          </div>
+        </div>
+        <div class="card-body" id="scheduleBodyWrap" style="display:none;">
+          <div class="schedule-pills" id="scheduleSummaryPills"></div>
+          <div class="table-scroll">
+            <table class="calc-table">
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Saldo Inicial</th>
+                  <th>Amort. Price</th>
+                  <th>Juros Price</th>
+                  <th>Parcela Price</th>
+                  <th>Juros Simples</th>
+                  <th>Parcela Simples</th>
+                  <th>Economia Mês</th>
+                  <th>Econ. Acumulada</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody"></tbody>
+            </table>
+          </div>
+          <div id="scheduleScaleNote" style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div class="step-footer-nav no-print">
+        <span></span>
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-seguro">Próxima Etapa: Seguro Prestamista →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: RESTITUIÇÃO SEGURO PRESTAMISTA (VENDA CASADA)
+         ========================================================= -->
+    <section class="section-panel screen-only" id="tab-seguro">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Restituição de Seguro Prestamista (Venda Casada)</div>
+              <div class="card-subtitle">Simule valores pagos indevidamente com devolução em dobro (CDC)</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Cluster 1: Cenários de Referência -->
+            <div class="form-cluster">
+              <div class="cluster-title">Cenários de Referência da Planilha</div>
+              <div class="preset-grid">
+                <button type="button" class="preset-card" id="presetRegular">
+                  <div class="preset-card-title">Curso Regular (Referência)</div>
+                  <div class="preset-card-val">R$ 3.112,09</div>
+                  <div class="preset-card-desc">R$ 50,00/mês · 23 meses · Dobro R$ 2.300,00 + correção</div>
+                </button>
+                <button type="button" class="preset-card" id="presetMedicina">
+                  <div class="preset-card-title">Medicina (Referência)</div>
+                  <div class="preset-card-val">R$ 15.000,00</div>
+                  <div class="preset-card-desc">Total simples R$ 3.886,20 · Dobro R$ 7.772,40 + correção</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cluster 2: Cobrança do Seguro -->
+            <div class="form-cluster">
+              <div class="cluster-title">Valores Pagos do Seguro</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="segValorMensal">Valor do Seguro / Mês</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="segValorMensal" min="0" step="1" value="50" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="segMeses">Meses Pagos</label>
+                  <input type="number" id="segMeses" min="0" max="240" step="1" value="45" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster 3: Atualização Monetária -->
+            <div class="form-cluster">
+              <div class="cluster-title">Atualização Monetária &amp; Juros</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="segModoCorrecao">Modo de Correção <span class="auto-pill">Cálculo</span></label>
+                  <select id="segModoCorrecao">
+                    <option value="MANUAL">Percentual manual direto (%)</option>
+                    <option value="PERIODO" selected>Calcular por período (IPCA + 1% a.m.)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="segCorrecaoPct">Correção Aplicada (%) <span class="auto-pill" id="segCorrecaoPill">Auto</span></label>
+                  <div class="input-suffix-wrap">
+                    <input type="number" id="segCorrecaoPct" min="0" max="500" step="0.01" value="0" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="form-group full nested-subpanel" id="segPeriodoFields">
+                  <div class="form-grid cols-3">
+                    <div class="form-group">
+                      <label for="segMesesCorrecao">Meses desde Citação/Pgto</label>
+                      <input type="number" id="segMesesCorrecao" min="0" max="240" step="1" value="24" />
+                    </div>
+                    <div class="form-group">
+                      <label for="segIpcaMensal">IPCA Médio (% a.m.)</label>
+                      <input type="number" id="segIpcaMensal" min="0" max="10" step="0.01" value="0.38" />
+                    </div>
+                    <div class="form-group">
+                      <label for="segJurosMora">Juros Mora (% a.m.)</label>
+                      <input type="number" id="segJurosMora" min="0" max="10" step="0.1" value="1.0" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster 4: Integração ao Resumo -->
+            <div class="form-cluster">
+              <div class="cluster-title">Integração com o Quadro Resumo</div>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="segUsarNoResumo">Valor enviado ao Quadro Resumo <span class="auto-pill">Integração</span></label>
+                  <select id="segUsarNoResumo">
+                    <option value="CALCULADO">Usar valor calculado abaixo</option>
+                    <option value="MANUAL" selected>Usar valor fixo editável (Ex.: R$ 4.500,00)</option>
+                  </select>
+                </div>
+                <div class="form-group full" id="segValorResumoManualGroup">
+                  <label for="segValorManualResumo">Restituição a Receber (Quadro Resumo)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="segValorManualResumo" min="0" step="50" value="4500" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Apuração da Restituição</div>
+              <div class="card-subtitle">Cálculo simples, dobra legal (Art. 42 CDC) e atualização monetária</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Valor Mensal do Seguro</span>
+                <span class="data-val" id="outSegMensal">R$ 50,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Total Pago (Simples)</span>
+                <span class="data-val" id="outSegSimples">R$ 2.250,00</span>
+              </div>
+              <div class="data-row highlight-gold">
+                <span class="data-label">Restituição em DOBRO (Art. 42, § único CDC)</span>
+                <span class="data-val" id="outSegDobro">R$ 4.500,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">Restituição Estimada c/ Correção + Juros (<span id="outSegCorrecaoInfo">0%</span>)</span>
+                <span class="data-val" id="outSegCorrigido">R$ 4.500,00</span>
+              </div>
+              <div class="data-row highlight-navy">
+                <span class="data-label">Valor Considerado no Quadro Resumo</span>
+                <span class="data-val" id="outSegResumoFinal">R$ 4.500,00</span>
+              </div>
+            </div>
+
+            <div class="legal-box">
+              <h4>Observações Jurídicas Importantes</h4>
+              <ul>
+                <li><strong>Tese Principal:</strong> Venda Casada — Art. 39, I do Código de Defesa do Consumidor (CDC).</li>
+                <li><strong>Devolução em Dobro:</strong> Art. 42, parágrafo único do CDC (repetição do indébito).</li>
+                <li><strong>Correção Monetária e Juros:</strong> Índice IPCA + Juros moratórios de 1% ao mês desde a citação.</li>
+                <li><strong>Majoração:</strong> Valores podem ser significativamente maiores se houve dilação contratual (trancamento, reprovação ou aditamentos prolongados).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer-nav no-print">
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-revisao">← Etapa Anterior: Revisão &amp; Desenrola</button>
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-super">Próxima Etapa: Superendividamento →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: LEI DO SUPERENDIVIDAMENTO (LEI 14.181/2021)
+         ========================================================= -->
+    <section class="section-panel screen-only" id="tab-super">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Dados Financeiros do Cliente</div>
+              <div class="card-subtitle">Revisão de Parcelas — Lei do Superendividamento (Lei 14.181/2021)</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Cluster 1: Renda & Dívidas Atuais -->
+            <div class="form-cluster">
+              <div class="cluster-title">Renda &amp; Comprometimento Atual</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="rendaMensal">Renda Mensal Bruta Atual</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="rendaMensal" min="0" step="100" value="3000" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="parcelaAtualFies">Parcela FIES Atual (Sistema Antigo)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="parcelaAtualFies" min="0" step="50" value="1200" />
+                  </div>
+                </div>
+                <div class="form-group full">
+                  <label for="outrasDividas">Outras Dívidas Mensais (opcional)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="outrasDividas" min="0" step="50" value="0" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster 2: Parâmetros da Proposta Legal -->
+            <div class="form-cluster">
+              <div class="cluster-title">Parâmetros da Proposta (Lei 14.181/2021)</div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pctSistemaNovo">Limite Sistema Novo (% da Renda)</label>
+                  <div class="input-suffix-wrap">
+                    <input type="number" id="pctSistemaNovo" min="1" max="50" step="1" value="10" />
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="minimoExistencial">Mínimo Existencial (Dec. 11.567/23)</label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">R$</span>
+                    <input type="number" id="minimoExistencial" min="0" step="50" value="600" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cluster 3: Retroativo (com atalhos juntos ao campo por Proximidade) -->
+            <div class="form-cluster">
+              <div class="cluster-title">Retroativo — Excesso Pago (Últimos 5 Anos)</div>
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="superMesesRetro">Meses Pagos em Excesso (até 5 anos)</label>
+                  <input type="number" id="superMesesRetro" min="0" max="60" step="1" value="0" />
+                  <div class="retro-shortcuts">
+                    <span class="retro-shortcuts-label">Atalhos:</span>
+                    <button type="button" class="btn btn-subtle" data-retro-months="0">0m</button>
+                    <button type="button" class="btn btn-subtle" data-retro-months="12">12m (1 ano)</button>
+                    <button type="button" class="btn btn-subtle" data-retro-months="24">24m (2 anos)</button>
+                    <button type="button" class="btn btn-subtle" data-retro-months="36">36m (3 anos)</button>
+                    <button type="button" class="btn btn-subtle" data-retro-months="60">60m (5 anos)</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="superModalidadeRetro">Apuração do Retroativo <span class="auto-pill">Tese</span></label>
+                  <select id="superModalidadeRetro">
+                    <option value="SIMPLES" selected>Restituição Simples (1x)</option>
+                    <option value="DOBRO">Restituição em Dobro (2x · Art. 42 CDC)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="superIncluirRetroResumo">Compensar no Saldo Líquido <span class="auto-pill">Integração</span></label>
+                  <select id="superIncluirRetroResumo">
+                    <option value="SIM" selected>SIM — Abater do Saldo Líquido</option>
+                    <option value="NAO">NÃO — Exibir apenas à parte</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="superSemRendaAlert" style="margin-top:14px;"></div>
+
+            <div class="legal-box">
+              <h4>Fundamentação &amp; Estratégia Processual</h4>
+              <ul>
+                <li>Contratos FIES até 2017 <strong>não reduzem automaticamente</strong> — exigem propositura de <strong>Ação Judicial</strong>.</li>
+                <li><strong>Fundamento:</strong> Lei 14.181/2021 (Superendividamento) + CDC Arts. 51, IV e 104-A.</li>
+                <li><strong>Mínimo existencial:</strong> R$ 600,00 (Decreto 11.567/2023).</li>
+                <li>Requerer <strong>tutela de urgência</strong> para suspender cobranças/negativação durante o processo.</li>
+                <li>Se cliente <strong>sem renda formal/declarada</strong>: pedir <strong>suspensão total</strong> das parcelas.</li>
+                <li>Possibilidade de restituir valores pagos em excesso nos últimos <strong>5 anos</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Comparativo: Situação Atual vs. Sistema Novo</div>
+              <div class="card-subtitle">Análise do comprometimento de renda e preservação do mínimo existencial</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="sub-heading" style="margin-top:0;">
+              <span>Situação Atual (Abusiva)</span>
+              <span class="badge" id="badgeMinimoExistencial">PRESERVADO</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Total de Dívidas Mensais</span>
+                <span class="data-val" id="outSuperTotalDividas">R$ 1.200,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Comprometimento Total da Renda</span>
+                <span class="data-val" id="outSuperCompAtual">40,0%</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Sobra para Despesas Essenciais</span>
+                <span class="data-val" id="outSuperSobraAtual">R$ 1.800,00</span>
+              </div>
+              <div class="data-row" id="rowMinimoStatus">
+                <span class="data-label">Mínimo Existencial (R$ 600,00)</span>
+                <span class="data-val" id="outSuperMinimoStatus">PRESERVADO</span>
+              </div>
+            </div>
+
+            <div class="sub-heading">
+              <span>Aplicar Sistema Novo (10% da Renda)</span>
+              <span class="badge badge-green">PROPOSTA JUDICIAL</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row highlight-navy">
+                <span class="data-label">NOVA PARCELA FIES (<span id="outPctNovoTxt">10</span>% da renda)</span>
+                <span class="data-val" id="outSuperNovaParcela">R$ 300,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">Redução Mensal na Parcela</span>
+                <span class="data-val" id="outSuperReducaoMensal">R$ 900,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Novo Comprometimento Total</span>
+                <span class="data-val" id="outSuperCompNovo">10,0%</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Nova Sobra Mensal para Essenciais</span>
+                <span class="data-val" id="outSuperSobraNova">R$ 2.700,00</span>
+              </div>
+              <div class="data-row highlight-gold">
+                <span class="data-label">ECONOMIA ANUAL NAS PARCELAS</span>
+                <span class="data-val" id="outSuperEconomiaAnual">R$ 10.800,00</span>
+              </div>
+            </div>
+
+            <div class="sub-heading">
+              <span>Retroativo — Excesso Pago (Últimos 5 Anos)</span>
+              <span class="badge badge-navy" id="badgeRetroMeses">0 meses</span>
+            </div>
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Excesso Pago por Mês (Atual − Nova Parcela)</span>
+                <span class="data-val" id="outSuperExcessoMes">R$ 900,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Restituição Retroativa Simples (1x)</span>
+                <span class="data-val" id="outSuperRetroSimples">R$ 0,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Restituição Retroativa em Dobro (2x · Art. 42 CDC)</span>
+                <span class="data-val" id="outSuperRetroDobro">R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">Valor Retroativo Apurado (<span id="outSuperRetroModoTxt">Simples 1x</span>)</span>
+                <span class="data-val" id="outSuperRetroConsiderado">R$ 0,00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer-nav no-print">
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-seguro">← Etapa Anterior: Seguro Prestamista</button>
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-resumo">Próxima Etapa: Resumo &amp; Gráficos →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: QUADRO RESUMO & GRÁFICOS COMPARATIVOS
+         ========================================================= -->
+    <section class="section-panel screen-only" id="tab-resumo">
+      <!-- Charts -->
+      <div class="chart-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Impacto na Dívida: Saldo Atual até Saldo Líquido</div>
+              <div class="card-subtitle">Redução acumulada por Revisão de Juros, Desenrola FIES e Seguro Prestamista</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="svg-wrap" id="chartDebtContainer"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Orçamento Mensal: Atual vs. Superendividamento</div>
+              <div class="card-subtitle">Comprometimento de renda vs. Sobra mensal e Mínimo Existencial</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="svg-wrap" id="chartIncomeContainer"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quadro Resumo Consolidado -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Quadro Resumo Consolidado</div>
+            <div class="card-subtitle">Visão executiva unificada dos 3 pedidos revisionais e restituição</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-subtle no-print" id="btnPreviewParecer">Pré-visualizar Parecer</button>
+            <button type="button" class="btn btn-subtle no-print" id="btnCopyWhatsappResumo">Copiar p/ WhatsApp</button>
+            <button type="button" class="btn btn-subtle no-print" onclick="window.print()">Imprimir / Salvar PDF</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="data-list">
+              <div class="data-row">
+                <span class="data-label">Saldo Devedor Atual (R$)</span>
+                <span class="data-val" id="resSaldoAtual">R$ 21.000,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">(-) Economia Tabela Price → Juros Simples</span>
+                <span class="data-val" id="resEconomiaPrice">- R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">(-) Desconto DESENROLA FIES</span>
+                <span class="data-val" id="resDescontoDesenrola">- R$ 0,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">(=) Saldo Devedor após Revisão + Desenrola</span>
+                <span class="data-val" id="resSaldoPosDesenrola">R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">(-) Restituição a Receber · Seguro Prestamista</span>
+                <span class="data-val" id="resRestituicaoSeguro">- R$ 4.500,00</span>
+              </div>
+              <div class="data-row highlight-green" id="resRetroRow" style="display:none;">
+                <span class="data-label" id="resRetroLabel">(-) Retroativo Superendividamento (0m)</span>
+                <span class="data-val" id="resRestituicaoRetro">- R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-navy">
+                <span class="data-label">📊 NOVO SALDO DEVEDOR LÍQUIDO</span>
+                <span class="data-val" id="resNovoSaldoDevedor">R$ 0,00</span>
+              </div>
+            </div>
+
+            <div class="data-list">
+              <div class="data-row highlight-gold">
+                <span class="data-label">💰 ECONOMIA ANUAL NAS PARCELAS (12 meses)</span>
+                <span class="data-val" id="resEconomiaAnual">R$ 10.800,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Parcela FIES Atual → Nova Parcela (10%)</span>
+                <span class="data-val" id="resParcelasComparativo">R$ 1.200,00 → R$ 300,00</span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Condição Parcelamento Saldo Pós-Desenrola</span>
+                <span class="data-val" id="resCondicaoParcelamento">0x de R$ 0,00</span>
+              </div>
+              <div class="data-row highlight-green">
+                <span class="data-label">Benefício Econômico Total Estimado (1º Ano)</span>
+                <span class="data-val" id="resBeneficioTotal1Ano">R$ 0,00</span>
+              </div>
+              <div id="resCreditBanner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer-nav no-print">
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-super">← Etapa Anterior: Superendividamento</button>
+        <button type="button" class="btn btn-subtle step-goto-btn" data-goto="tab-revisao">↺ Voltar para Etapa 1</button>
+      </div>
+    </section>
+
+    <!-- Executive Print Sheet (rendered cleanly without form boxes) -->
+    <section id="printReportSheet" class="print-sheet" aria-label="Parecer Técnico Preliminar"></section>
+
+    <footer class="app-footer screen-only">
+      <strong>Mota Neto Sistemas Inteligentes</strong> · Calculadora desenvolvida para orientação jurídica preliminar. Valores finais sujeitos à conferência em extrato de evolução contratual e validação pela instituição financeira (Caixa / Banco do Brasil).
+    </footer>
+  </main>
+
+  <!-- Executive Report Preview Modal -->
+  <div class="report-modal-backdrop no-print" id="reportPreviewBackdrop" aria-hidden="true">
+    <div class="report-modal">
+      <div class="report-modal-bar">
+        <div style="font-weight:700;font-size:0.92rem;">Pré-visualização do Parecer Técnico (PDF)</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-gold" id="btnModalPrint">Imprimir / Salvar PDF</button>
+          <button type="button" class="drawer-close" id="btnClosePreview" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="report-modal-body" id="reportPreviewBody"></div>
+    </div>
+  </div>
+
+  <!-- Saved Cases Drawer (Local CRM) -->
+  <div class="drawer-backdrop no-print" id="casesBackdrop"></div>
+  <aside class="cases-drawer no-print" id="casesDrawer" aria-hidden="true" aria-label="Casos Salvos">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">Casos Salvos · Histórico Local</div>
+        <div class="drawer-sub">Armazenamento offline no navegador por cliente</div>
+      </div>
+      <button type="button" class="drawer-close" id="btnCloseCases" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="drawer-save-box">
+      <label for="caseTitleInput" style="font-size:0.78rem;font-weight:700;color:var(--heading-color);">
+        Identificação do Caso / Cliente
+        <span class="auto-pill" id="activeCaseTag" style="display:none;">Editando caso</span>
+      </label>
+      <div class="drawer-save-row">
+        <input type="text" id="caseTitleInput" placeholder="Ex.: Maria Clara Silva — FIES 2014" />
+        <button type="button" class="btn btn-gold" id="btnSaveCase">Salvar</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:0.74rem;color:var(--text-muted);">Salva todos os campos das 4 abas e dados do cliente.</span>
+        <button type="button" class="btn-case" id="btnSaveAsNewCase" style="display:none;">Salvar como Novo</button>
+      </div>
+    </div>
+
+    <div class="drawer-search">
+      <input type="text" id="caseSearchInput" placeholder="Buscar por cliente, contrato ou banco..." />
+    </div>
+
+    <div class="drawer-list" id="casesListContainer"></div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-case" id="btnExportBackup">Exportar Backup (.json)</button>
+      <button type="button" class="btn-case" id="btnImportBackup">Importar Backup (.json)</button>
+      <input type="file" id="importBackupFile" accept="application/json,.json" style="display:none;" />
+    </div>
+  </aside>
+
+  <div class="toast no-print" id="appToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mota_neto_sistemas_calc_fies_v1';
+      const CASES_STORAGE_KEY = 'mota_neto_sistemas_casos_fies_v1';
+      let activeCaseId = null;
+      let lastSummary = {
+        saldoAtual: 0,
+        economiaTotal: 0,
+        novoSaldoLiquido: 0,
+        economiaAnualParcelas: 0,
+        anoContrato: '2014'
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const fmtBRL = (val) => {
+        const num = Number.isFinite(val) ? val : 0;
+        return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      };
+
+      const fmtPct = (val) => {
+        const num = Number.isFinite(val) ? val : 0;
+        return num.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%';
+      };
+
+      // Reference timestamp for Executive Report
+      const reportIssuedAt = () => {
+        const d = new Date();
+        return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      };
+
+      // Tab navigation
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.section-panel');
+      function activateTab(tabId, shouldScroll) {
+        tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+        tabPanels.forEach((p) => p.classList.toggle('active', p.id === tabId));
+        if (shouldScroll) {
+          const stepper = document.querySelector('.stepper-shell');
+          if (stepper) stepper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab, false));
+      });
+
+      document.querySelectorAll('.step-goto-btn').forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.goto, true));
+      });
+
+      function updateClientSummaryHint() {
+        const hintEl = $('clientSummaryHint');
+        if (!hintEl) return;
+        const nome = ($('cliNome').value || '').trim();
+        const contrato = ($('cliContrato').value || '').trim();
+        const banco = ($('cliBanco').value || '').trim();
+        if (nome || contrato) {
+          const parts = [nome || 'Cliente não informado', contrato ? `Contrato: ${contrato}` : null, banco || null].filter(Boolean);
+          hintEl.textContent = parts.join(' · ');
+        } else {
+          hintEl.textContent = 'Opcional · Preencha para personalizar o parecer em PDF';
+        }
+      }
+
+      // Collapsible client bar
+      $('clientBarToggle').addEventListener('click', () => {
+        const isOpen = $('clientBar').classList.toggle('open');
+        const chev = $('clientBarToggle').querySelector('.chevron');
+        if (chev) chev.textContent = isOpen ? 'Ocultar ▴' : 'Expandir ▾';
+      });
+
+      // Official FIES interest rates by contract year
+      function getContractRules(anoKey) {
+        switch (anoKey) {
+          case '2010':
+          case '2011':
+          case '2012':
+          case '2013':
+          case '2014':
+          case '2015-1':
+            return { year: parseInt(anoKey, 10), rate: 0.034, eligibleDesenrola: true, label: '3,40% a.a. (FIES 2010–2015/1)' };
+          case '2015-2':
+          case '2016':
+          case '2017':
+            return { year: parseInt(anoKey, 10), rate: 0.065, eligibleDesenrola: true, label: '6,50% a.a. (FIES 2015/2–2017)' };
+          case '2018':
+            return { year: 2018, rate: 0.0, eligibleDesenrola: false, label: '0% / IPCA (Novo FIES 2018+)' };
+          case '2020':
+            return { year: 2020, rate: 0.034, eligibleDesenrola: false, label: '3,40% a.a. (Ref. Planilha)' };
+          default:
+            return { year: 2014, rate: 0.034, eligibleDesenrola: true, label: '3,40% a.a.' };
+        }
+      }
+
+      // Official Desenrola FIES Discount Rules (Resolução CG-FIES nº 55/2023)
+      function getDesenrolaDiscount(situacao, cadUnico) {
+        const hasCad = cadUnico === 'SIM';
+        switch (situacao) {
+          case 'ADIMPLENTE':
+            return { pct: 0.12, desc: 'Faixa 12% (À vista · Adimplente)' };
+          case 'INADIMPLENTE_90':
+            return { pct: 0.12, desc: 'Faixa 12% (+ 100% perdão encargos)' };
+          case 'INADIMPLENTE_360':
+            return hasCad
+              ? { pct: 0.92, desc: 'Faixa 92% (CadÚnico + >360 dias)' }
+              : { pct: 0.77, desc: 'Faixa 77% (>360 dias sem CadÚnico)' };
+          case 'INADIMPLENTE_5ANOS':
+            return hasCad
+              ? { pct: 0.99, desc: 'Faixa 99% (CadÚnico + >5 anos)' }
+              : { pct: 0.77, desc: 'Faixa 77% (>5 anos sem CadÚnico)' };
+          default:
+            return { pct: 0.77, desc: 'Faixa 77%' };
+        }
+      }
+
+      // Estimate amortization start year and months paid based on contract year & reference date
+      function estimateAmortization(contractYear, refDateStr, prazoMax, isPlanilhaExample) {
+        if (isPlanilhaExample) {
+          return { anoInicio: 2020, mesesPagos: 5 };
+        }
+        // Standard FIES: ~4 years course + 1.5 years grace = ~5.5 years to amortization start
+        const anoInicio = contractYear + 5;
+        const refDate = refDateStr ? new Date(refDateStr + 'T12:00:00') : new Date();
+        const start = new Date(anoInicio, 0, 1);
+        let diffMonths = (refDate.getFullYear() - start.getFullYear()) * 12 + (refDate.getMonth() - start.getMonth());
+        diffMonths = Math.max(0, Math.min(prazoMax - 1, diffMonths));
+        return { anoInicio, mesesPagos: diffMonths };
+      }
+
+      function computePriceAndSimple(principal, annualRate, remainingMonths, modoJuros) {
+        if (principal <= 0 || remainingMonths <= 0) {
+          return { jurosPrice: 0, jurosSimples: 0 };
+        }
+        const monthlyRate = annualRate / 12;
+        if (monthlyRate <= 0) {
+          return { jurosPrice: 0, jurosSimples: 0 };
+        }
+
+        if (modoJuros === 'PLANILHA_EXATA') {
+          const jurosPrice = principal * annualRate * 12;
+          return { jurosPrice, jurosSimples: jurosPrice * 0.5 };
+        }
+
+        // Real Tabela Price total interest over remaining installments
+        const factor = Math.pow(1 + monthlyRate, remainingMonths);
+        const pmtPrice = principal * (monthlyRate * factor) / (factor - 1);
+        const totalPricePaid = pmtPrice * remainingMonths;
+        const jurosPrice = Math.max(0, totalPricePaid - principal);
+
+        let jurosSimples = 0;
+        if (modoJuros === 'PLANILHA_50') {
+          jurosSimples = jurosPrice * 0.5;
+        } else {
+          // Método de Gauss (Juros Simples linear sobre saldo amortizado uniformemente)
+          jurosSimples = principal * monthlyRate * ((remainingMonths + 1) / 2);
+          if (jurosSimples > jurosPrice) jurosSimples = jurosPrice;
+        }
+        return { jurosPrice, jurosSimples };
+      }
+
+      // Toggle UI states
+      function syncToggleStates() {
+        const manualOn = $('toggleManualContrato').checked;
+        $('manualContratoFields').style.display = manualOn ? 'block' : 'none';
+
+        const segPeriodoOn = $('segModoCorrecao').value === 'PERIODO';
+        $('segPeriodoFields').style.display = segPeriodoOn ? 'block' : 'none';
+        $('segCorrecaoPct').disabled = segPeriodoOn;
+        $('segCorrecaoPill').textContent = segPeriodoOn ? 'Auto' : 'Editar';
+
+        const segMode = $('segUsarNoResumo').value;
+        $('segValorResumoManualGroup').style.display = segMode === 'MANUAL' ? 'flex' : 'none';
+      }
+
+      function calculateAndRender() {
+        syncToggleStates();
+
+        // 1. Read Contract Inputs
+        const anoKey = $('anoContrato').value;
+        const rules = getContractRules(anoKey);
+        const saldoAtual = Math.max(0, parseFloat($('saldoDevedor').value) || 0);
+        const dataAtual = $('dataAtual').value;
+        const situacao = $('situacaoContrato').value;
+        const cadUnico = $('cadUnico').value;
+        const prazoMax = Math.max(1, parseInt($('prazoMaximo').value, 10) || 180);
+        const parcelaMinima = Math.max(1, parseFloat($('parcelaMinima').value) || 200);
+        const modoJuros = $('modoJuros').value;
+        const manualOn = $('toggleManualContrato').checked;
+
+        let taxaAnual = rules.rate;
+        const est = estimateAmortization(rules.year, dataAtual, prazoMax, anoKey === '2020');
+        let anoInicio = est.anoInicio;
+        let mesesPagos = est.mesesPagos;
+        let desenrola = getDesenrolaDiscount(situacao, cadUnico);
+
+        if (manualOn) {
+          taxaAnual = Math.max(0, (parseFloat($('manualTaxa').value) || 0) / 100);
+          mesesPagos = Math.max(0, Math.min(prazoMax, parseInt($('manualMesesPagos').value, 10) || 0));
+          const customDesc = Math.max(0, Math.min(100, parseFloat($('manualDesconto').value) || 0)) / 100;
+          desenrola = { pct: customDesc, desc: `Manual (${(customDesc * 100).toFixed(1)}%)` };
+        } else {
+          $('manualTaxa').value = (taxaAnual * 100).toFixed(2);
+          $('manualMesesPagos').value = mesesPagos;
+          $('manualDesconto').value = (desenrola.pct * 100).toFixed(1);
+        }
+
+        const parcelasRestantes = Math.max(0, prazoMax - mesesPagos);
+
+        // Interest calculation
+        const calcAuto = computePriceAndSimple(saldoAtual, taxaAnual, parcelasRestantes, modoJuros);
+        let jurosPrice = calcAuto.jurosPrice;
+        let jurosSimples = calcAuto.jurosSimples;
+
+        if (manualOn && $('manualJurosPrice').value !== '') {
+          jurosPrice = Math.max(0, parseFloat($('manualJurosPrice').value) || 0);
+          if ($('manualJurosSimples').value !== '') {
+            jurosSimples = Math.max(0, parseFloat($('manualJurosSimples').value) || 0);
+          } else if (modoJuros === 'REAL' && calcAuto.jurosPrice > 0) {
+            jurosSimples = jurosPrice * (calcAuto.jurosSimples / calcAuto.jurosPrice);
+          } else {
+            jurosSimples = jurosPrice * 0.5;
+          }
+        } else if (manualOn && $('manualJurosSimples').value !== '') {
+          jurosSimples = Math.max(0, parseFloat($('manualJurosSimples').value) || 0);
+        }
+
+        const economiaJuros = Math.max(0, jurosPrice - jurosSimples);
+        const saldoAposJuros = Math.max(0, saldoAtual - economiaJuros);
+        const valorDesconto = saldoAposJuros * desenrola.pct;
+        const saldoFinalDescontos = Math.max(0, saldoAposJuros - valorDesconto);
+        const economiaTotal = economiaJuros + valorDesconto;
+
+        function computeInstallmentPlan(amount, minParc, maxMonths) {
+          if (amount <= 0) {
+            return { qtd: 0, valor: 0, label: 'Saldo zerado', estrutura: 'Quitado (R$ 0,00)' };
+          }
+          if (amount <= minParc) {
+            return { qtd: 1, valor: amount, label: '1 parcela', estrutura: `1x de ${fmtBRL(amount)}` };
+          }
+          const ideal = Math.ceil(amount / minParc);
+          if (ideal <= maxMonths) {
+            const cheias = Math.floor(amount / minParc);
+            const residual = amount - cheias * minParc;
+            if (residual > 0.01) {
+              return {
+                qtd: cheias + 1,
+                valor: minParc,
+                label: `${cheias + 1} parcelas`,
+                estrutura: `${cheias}x de ${fmtBRL(minParc)} + 1 residual de ${fmtBRL(residual)}`
+              };
+            }
+            return {
+              qtd: cheias,
+              valor: minParc,
+              label: `${cheias} parcelas`,
+              estrutura: `${cheias}x de ${fmtBRL(minParc)} (fixas)`
+            };
+          }
+          const parcFixa = amount / maxMonths;
+          return {
+            qtd: maxMonths,
+            valor: parcFixa,
+            label: `${maxMonths} parcelas`,
+            estrutura: `${maxMonths}x de ${fmtBRL(parcFixa)} (fixas)`
+          };
+        }
+
+        const planPosDescontos = computeInstallmentPlan(saldoFinalDescontos, parcelaMinima, prazoMax);
+        const plan150x = computeInstallmentPlan(saldoAposJuros, parcelaMinima, 150);
+        const qtdParcelas = planPosDescontos.qtd;
+        const valorParcela = planPosDescontos.valor;
+
+        // Eligibility alert
+        const alertEl = $('desenrolaEligibilityAlert');
+        if (!rules.eligibleDesenrola && !manualOn) {
+          alertEl.innerHTML = `
+            <div class="alert alert-warning">
+              <span><strong>Atenção:</strong> Contratos firmados após 2017 não são contemplados pela Resolução CG-FIES nº 55/2023 (que abrange contratos até 2017). Os cálculos abaixo simulam o cenário caso enquadrado ou permitem ajuste manual.</span>
+            </div>`;
+        } else {
+          alertEl.innerHTML = '';
+        }
+
+        // Render Tab 1 Outputs
+        $('badgeRegraTaxa').textContent = fmtPct(taxaAnual * 100) + ' a.a.';
+        $('outTaxaJuros').textContent = fmtPct(taxaAnual * 100) + ' a.a.';
+        $('outAnoInicio').textContent = anoInicio;
+        $('outMesesParcelas').textContent = `${mesesPagos} pagos / ${parcelasRestantes} restantes`;
+        $('outValorBase').textContent = fmtBRL(saldoAtual);
+
+        const modoLabels = {
+          REAL: 'Método Gauss',
+          PLANILHA_50: 'Expurgo 50%',
+          PLANILHA_EXATA: 'Fórmula Planilha'
+        };
+        $('badgeModoJuros').textContent = modoLabels[modoJuros] || 'Método Gauss';
+        $('outJurosPrice').textContent = fmtBRL(jurosPrice);
+        $('outJurosSimples').textContent = fmtBRL(jurosSimples);
+        $('outEconomiaJuros').textContent = fmtBRL(economiaJuros);
+        $('outSaldoAposJuros').textContent = fmtBRL(saldoAposJuros);
+
+        $('badgeDescontoFaixa').textContent = desenrola.desc;
+        $('badgeTab1').textContent = Math.round(desenrola.pct * 100) + '%';
+        $('outPercentualDesconto').textContent = fmtPct(desenrola.pct * 100);
+        $('outValorDesconto').textContent = fmtBRL(valorDesconto);
+        $('outEconomiaTotal').textContent = fmtBRL(economiaTotal);
+        $('outSaldoFinalDescontos').textContent = fmtBRL(saldoFinalDescontos);
+        $('outQuitacaoVista').textContent = fmtBRL(saldoFinalDescontos);
+        $('outPrazoMaxTxt').textContent = prazoMax;
+        $('outParcMinTxt').textContent = parcelaMinima.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+        $('outQtdParcelas').textContent = planPosDescontos.label;
+        $('outValorParcela').textContent = planPosDescontos.estrutura;
+        $('outParcelamento150x').textContent = plan150x.estrutura;
+
+        // 2. Seguro Prestamista
+        const segMensal = Math.max(0, parseFloat($('segValorMensal').value) || 0);
+        const segMeses = Math.max(0, parseInt($('segMeses').value, 10) || 0);
+        const segModoCorrecao = $('segModoCorrecao').value;
+        let segCorrecaoPct = 0;
+        if (segModoCorrecao === 'PERIODO') {
+          const mCorr = Math.max(0, parseInt($('segMesesCorrecao').value, 10) || 0);
+          const ipcaM = Math.max(0, parseFloat($('segIpcaMensal').value) || 0) / 100;
+          const moraM = Math.max(0, parseFloat($('segJurosMora').value) || 0) / 100;
+          segCorrecaoPct = ((Math.pow(1 + ipcaM, mCorr) - 1) + (moraM * mCorr)) * 100;
+          $('segCorrecaoPct').value = segCorrecaoPct.toFixed(2);
+        } else {
+          segCorrecaoPct = Math.max(0, parseFloat($('segCorrecaoPct').value) || 0);
+        }
+
+        const segSimples = segMensal * segMeses;
+        const segDobro = segSimples * 2;
+        const segCorrigido = segDobro * (1 + segCorrecaoPct / 100);
+
+        const segModoResumo = $('segUsarNoResumo').value;
+        const segManualVal = Math.max(0, parseFloat($('segValorManualResumo').value) || 0);
+        const segResumoFinal = segModoResumo === 'MANUAL' ? segManualVal : segCorrigido;
+
+        $('outSegMensal').textContent = fmtBRL(segMensal);
+        $('outSegSimples').textContent = fmtBRL(segSimples);
+        $('outSegDobro').textContent = fmtBRL(segDobro);
+        $('outSegCorrecaoInfo').textContent = fmtPct(segCorrecaoPct);
+        $('outSegCorrigido').textContent = fmtBRL(segCorrigido);
+        $('outSegResumoFinal').textContent = fmtBRL(segResumoFinal);
+
+        // 3. Superendividamento
+        const renda = Math.max(0, parseFloat($('rendaMensal').value) || 0);
+        const parcAtual = Math.max(0, parseFloat($('parcelaAtualFies').value) || 0);
+        const outrasDiv = Math.max(0, parseFloat($('outrasDividas').value) || 0);
+        const pctNovo = Math.max(0, Math.min(100, parseFloat($('pctSistemaNovo').value) || 10));
+        const minExist = Math.max(0, parseFloat($('minimoExistencial').value) || 600);
+
+        const totalDivAtual = parcAtual + outrasDiv;
+        const compAtual = renda > 0 ? totalDivAtual / renda : (totalDivAtual > 0 ? 1 : 0);
+        const sobraAtual = renda - totalDivAtual;
+        const minimoPreservado = sobraAtual >= minExist;
+
+        const novaParcelaFies = renda * (pctNovo / 100);
+        const reducaoMensal = Math.max(0, parcAtual - novaParcelaFies);
+        const novoTotalDiv = novaParcelaFies + outrasDiv;
+        const novoComp = renda > 0 ? novoTotalDiv / renda : 0;
+        const novaSobra = renda - novoTotalDiv;
+        const economiaAnualParcelas = reducaoMensal * 12;
+
+        $('badgeTab3').textContent = pctNovo + '% Renda';
+        $('outPctNovoTxt').textContent = pctNovo;
+        $('outSuperTotalDividas').textContent = fmtBRL(totalDivAtual);
+        $('outSuperCompAtual').textContent = renda > 0 ? fmtPct(compAtual * 100) : 'Sem renda (100%+)';
+        $('outSuperSobraAtual').textContent = fmtBRL(sobraAtual);
+        $('outSuperMinimoStatus').textContent = minimoPreservado ? 'PRESERVADO' : 'VIOLADO';
+
+        const badgeMin = $('badgeMinimoExistencial');
+        const rowMin = $('rowMinimoStatus');
+        badgeMin.textContent = minimoPreservado ? 'PRESERVADO' : 'VIOLADO';
+        badgeMin.className = 'badge ' + (minimoPreservado ? 'badge-green' : 'badge-red');
+        rowMin.className = 'data-row ' + (minimoPreservado ? 'highlight-green' : 'highlight-danger');
+
+        if (renda === 0) {
+          $('superSemRendaAlert').innerHTML = `
+            <div class="alert alert-warning">
+              <span><strong>Cliente sem renda formal:</strong> Conforme tese da Lei 14.181/2021, pleitear <strong>suspensão total temporária</strong> das parcelas em tutela de urgência até reinserção financeira.</span>
+            </div>`;
+        } else if (!minimoPreservado) {
+          $('superSemRendaAlert').innerHTML = `
+            <div class="alert alert-warning">
+              <span><strong>Mínimo Existencial Violado:</strong> A sobra mensal (${fmtBRL(sobraAtual)}) está abaixo do mínimo existencial legal de ${fmtBRL(minExist)} (Decreto 11.567/2023), reforçando o pedido de tutela de urgência.</span>
+            </div>`;
+        } else {
+          $('superSemRendaAlert').innerHTML = '';
+        }
+
+        $('outSuperNovaParcela').textContent = fmtBRL(novaParcelaFies);
+        $('outSuperReducaoMensal').textContent = fmtBRL(reducaoMensal);
+        $('outSuperCompNovo').textContent = fmtPct(novoComp * 100);
+        $('outSuperSobraNova').textContent = fmtBRL(novaSobra);
+        $('outSuperEconomiaAnual').textContent = fmtBRL(economiaAnualParcelas);
+
+        // Retroativo (últimos 5 anos / até 60 meses)
+        const mesesRetro = Math.max(0, Math.min(60, parseInt($('superMesesRetro').value, 10) || 0));
+        const modalidadeRetro = $('superModalidadeRetro').value;
+        const incluirRetroResumo = $('superIncluirRetroResumo').value === 'SIM';
+        const retroSimples = reducaoMensal * mesesRetro;
+        const retroDobro = retroSimples * 2;
+        const retroConsiderado = modalidadeRetro === 'DOBRO' ? retroDobro : retroSimples;
+        const retroAbateSaldo = incluirRetroResumo ? retroConsiderado : 0;
+
+        $('badgeRetroMeses').textContent = mesesRetro === 1 ? '1 mês' : `${mesesRetro} meses`;
+        $('outSuperExcessoMes').textContent = fmtBRL(reducaoMensal);
+        $('outSuperRetroSimples').textContent = fmtBRL(retroSimples);
+        $('outSuperRetroDobro').textContent = fmtBRL(retroDobro);
+        $('outSuperRetroModoTxt').textContent = modalidadeRetro === 'DOBRO' ? 'Dobro 2x' : 'Simples 1x';
+        $('outSuperRetroConsiderado').textContent = fmtBRL(retroConsiderado);
+
+        // 4. Quadro Resumo & KPIs
+        const novoSaldoLiquido = saldoFinalDescontos - segResumoFinal - retroAbateSaldo;
+        const beneficio1Ano = economiaTotal + segResumoFinal + retroConsiderado + economiaAnualParcelas;
+
+        lastSummary = {
+          saldoAtual,
+          taxaAnual,
+          parcelasRestantes,
+          jurosPrice,
+          jurosSimples,
+          economiaJuros,
+          saldoAposJuros,
+          descontoPct: desenrola.pct,
+          valorDesconto,
+          saldoFinalDescontos,
+          qtdParcelas,
+          valorParcela,
+          segResumoFinal,
+          mesesRetro,
+          modalidadeRetro,
+          retroConsiderado,
+          retroAbateSaldo,
+          economiaTotal,
+          novoSaldoLiquido,
+          parcAtual,
+          novaParcelaFies,
+          reducaoMensal,
+          economiaAnualParcelas,
+          beneficio1Ano,
+          anoContrato: anoKey
+        };
+
+        lastScheduleData = buildMonthlySchedule({
+          principal: saldoAtual,
+          annualRate: taxaAnual,
+          n: parcelasRestantes,
+          targetJurosPrice: jurosPrice,
+          targetJurosSimples: jurosSimples,
+          modoJuros
+        });
+        renderScheduleTable(lastScheduleData);
+
+        $('kpiSaldoAtual').textContent = fmtBRL(saldoAtual);
+        $('kpiTaxaInfo').textContent = `Taxa: ${fmtPct(taxaAnual * 100)} a.a. · ${parcelasRestantes} meses rest.`;
+
+        $('kpiEconomiaTotal').textContent = fmtBRL(economiaTotal);
+        const econPctSaldo = saldoAtual > 0 ? (economiaTotal / saldoAtual) * 100 : 0;
+        $('kpiEconomiaPct').textContent = `Redução de ${fmtPct(econPctSaldo)} sobre o saldo`;
+
+        $('kpiEconomiaAnual').textContent = fmtBRL(economiaAnualParcelas);
+        $('kpiReducaoMensalSub').textContent = `Redução mensal: ${fmtBRL(reducaoMensal)}/mês`;
+
+        const kpiLiqEl = $('kpiSaldoLiquido');
+        kpiLiqEl.textContent = fmtBRL(novoSaldoLiquido);
+        if (novoSaldoLiquido < 0) {
+          kpiLiqEl.className = 'kpi-value credit';
+          $('kpiSaldoLiquidoSub').textContent = `Saldo zerado + crédito de ${fmtBRL(Math.abs(novoSaldoLiquido))}`;
+        } else {
+          kpiLiqEl.className = 'kpi-value net-result';
+          $('kpiSaldoLiquidoSub').textContent = retroAbateSaldo > 0
+            ? 'Após revisão, Desenrola, seguro e retroativo'
+            : 'Após revisão, Desenrola e seguro';
+        }
+
+        $('resSaldoAtual').textContent = fmtBRL(saldoAtual);
+        $('resEconomiaPrice').textContent = '- ' + fmtBRL(economiaJuros);
+        $('resDescontoDesenrola').textContent = '- ' + fmtBRL(valorDesconto);
+        $('resSaldoPosDesenrola').textContent = fmtBRL(saldoFinalDescontos);
+        $('resRestituicaoSeguro').textContent = '- ' + fmtBRL(segResumoFinal);
+
+        if (retroAbateSaldo > 0) {
+          $('resRetroRow').style.display = 'flex';
+          $('resRetroLabel').textContent = `(-) Retroativo Superendividamento (${mesesRetro}m · ${modalidadeRetro === 'DOBRO' ? '2x' : '1x'})`;
+          $('resRestituicaoRetro').textContent = '- ' + fmtBRL(retroAbateSaldo);
+        } else {
+          $('resRetroRow').style.display = 'none';
+        }
+
+        $('resNovoSaldoDevedor').textContent = fmtBRL(novoSaldoLiquido);
+
+        $('resEconomiaAnual').textContent = fmtBRL(economiaAnualParcelas);
+        $('resParcelasComparativo').textContent = `${fmtBRL(parcAtual)} → ${fmtBRL(novaParcelaFies)}`;
+        $('resCondicaoParcelamento').textContent = planPosDescontos.estrutura;
+        $('resBeneficioTotal1Ano').textContent = fmtBRL(beneficio1Ano);
+
+        if (novoSaldoLiquido < 0) {
+          $('resCreditBanner').innerHTML = `
+            <div class="alert alert-success" style="margin-top:6px;margin-bottom:0;">
+              <span><strong>Saldo Devedor Quitável com Saldo Positivo:</strong> Com as restituições apuradas (Seguro Prestamista ${fmtBRL(segResumoFinal)}${retroAbateSaldo > 0 ? ` + Retroativo ${fmtBRL(retroAbateSaldo)}` : ''}), o débito residual de ${fmtBRL(saldoFinalDescontos)} é integralmente compensado, gerando crédito líquido estimado de <strong>${fmtBRL(Math.abs(novoSaldoLiquido))}</strong> em favor do cliente.</span>
+            </div>`;
+        } else {
+          $('resCreditBanner').innerHTML = '';
+        }
+
+        updateClientSummaryHint();
+
+        // Render SVG Charts
+        renderDebtChart({
+          saldoAtual,
+          economiaJuros,
+          valorDesconto,
+          segResumoFinal,
+          saldoFinalDescontos,
+          novoSaldoLiquido
+        });
+
+        renderIncomeChart({
+          renda,
+          parcAtual,
+          outrasDiv,
+          sobraAtual,
+          novaParcelaFies,
+          novaSobra,
+          minExist
+        });
+
+        renderExecutiveReport({
+          anoLabel: $('anoContrato').options[$('anoContrato').selectedIndex]?.text || anoKey,
+          dataRef: dataAtual ? dataAtual.split('-').reverse().join('/') : '—',
+          situacaoLabel: $('situacaoContrato').options[$('situacaoContrato').selectedIndex]?.text || situacao,
+          cadUnicoLabel: cadUnico === 'SIM' ? 'SIM' : 'NÃO',
+          prazoMax,
+          parcelaMinima,
+          taxaAnual,
+          anoInicio,
+          mesesPagos,
+          parcelasRestantes,
+          modoLabel: modoLabels[modoJuros] || 'Método Gauss',
+          saldoAtual,
+          jurosPrice,
+          jurosSimples,
+          economiaJuros,
+          saldoAposJuros,
+          desenrolaPct: desenrola.pct,
+          desenrolaDesc: desenrola.desc,
+          valorDesconto,
+          economiaTotal,
+          saldoFinalDescontos,
+          qtdParcelas,
+          valorParcela,
+          segMensal,
+          segMeses,
+          segSimples,
+          segDobro,
+          segCorrigido,
+          segResumoFinal,
+          renda,
+          parcAtual,
+          outrasDiv,
+          compAtual,
+          sobraAtual,
+          minExist,
+          minimoPreservado,
+          pctNovo,
+          novaParcelaFies,
+          reducaoMensal,
+          novoComp,
+          novaSobra,
+          economiaAnualParcelas,
+          mesesRetro,
+          modalidadeRetro,
+          retroSimples,
+          retroDobro,
+          retroConsiderado,
+          retroAbateSaldo,
+          novoSaldoLiquido,
+          beneficio1Ano
+        });
+
+        saveState();
+      }
+
+      function buildDebtChartSvg(d, forPrint) {
+        const isDark = !forPrint && !document.body.classList.contains('theme-light');
+        const gridColor = isDark ? 'rgba(148,163,184,0.18)' : '#E2E8F0';
+        const valTextColor = isDark ? '#F8FAFC' : '#0F172A';
+        const labelTextColor = isDark ? '#CBD5E1' : '#475569';
+        const maxVal = Math.max(d.saldoAtual, d.segResumoFinal, 100);
+        const bars = [
+          { label: 'Saldo Atual', val: d.saldoAtual, color: isDark ? '#3B82F6' : '#002776' },
+          { label: 'Econ. Juros', val: d.economiaJuros, color: '#10B981' },
+          { label: 'Desenrola', val: d.valorDesconto, color: '#059669' },
+          { label: 'Seguro 2x', val: d.segResumoFinal, color: isDark ? '#FACC15' : '#CA8A04' },
+          { label: d.novoSaldoLiquido < 0 ? 'Crédito Cliente' : 'Saldo Líquido', val: Math.abs(d.novoSaldoLiquido), color: d.novoSaldoLiquido < 0 ? '#34D399' : '#2563EB', isCredit: d.novoSaldoLiquido < 0, raw: d.novoSaldoLiquido }
+        ];
+
+        const w = 560, h = 250;
+        const padL = 20, padR = 20, padT = 32, padB = 46;
+        const chartW = w - padL - padR;
+        const chartH = h - padT - padB;
+        const colW = chartW / bars.length;
+        const barW = Math.min(58, colW * 0.58);
+
+        let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gráfico comparativo de redução da dívida FIES">`;
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (chartH * i) / 4;
+          svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="${i === 4 ? '0' : '3,3'}" />`;
+        }
+
+        bars.forEach((b, idx) => {
+          const cx = padL + colW * idx + colW / 2;
+          const barH = Math.max(4, (b.val / maxVal) * chartH);
+          const x = cx - barW / 2;
+          const y = padT + chartH - barH;
+          const displayVal = b.isCredit ? fmtBRL(b.raw) : fmtBRL(b.val);
+
+          svg += `
+            <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="7" fill="${b.color}" />
+            <text x="${cx}" y="${y - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="${valTextColor}">${displayVal}</text>
+            <text x="${cx}" y="${h - 18}" text-anchor="middle" font-size="11" font-weight="600" fill="${labelTextColor}">${b.label}</text>
+          `;
+        });
+        svg += `</svg>`;
+        return svg;
+      }
+
+      function renderDebtChart(d) {
+        $('chartDebtContainer').innerHTML = buildDebtChartSvg(d, false);
+      }
+
+      function buildIncomeChartSvg(d, forPrint) {
+        const isDark = !forPrint && !document.body.classList.contains('theme-light');
+        const titleColor = isDark ? '#F1F5F9' : '#002776';
+        const subColor = isDark ? '#94A3B8' : '#475569';
+        const legendColor = isDark ? '#CBD5E1' : '#334155';
+        const sobraFill = isDark ? 'rgba(16, 185, 129, 0.24)' : '#DCFCE7';
+        const sobraStroke = isDark ? '#10B981' : '#86EFAC';
+        const goldLine = isDark ? '#FACC15' : '#CA8A04';
+        const fiesNovoFill = '#10B981';
+
+        const totalRef = Math.max(d.renda, d.parcAtual + d.outrasDiv, 100);
+        const w = 480, h = 264;
+        const padL = 20, padR = 20;
+        const barW = w - padL - padR;
+
+        const calcSeg = (fies, other) => {
+          const fiesPct = Math.min(100, (fies / totalRef) * 100);
+          const otherPct = Math.min(100 - fiesPct, (other / totalRef) * 100);
+          const remPct = Math.max(0, 100 - fiesPct - otherPct);
+          return { fiesPct, otherPct, remPct };
+        };
+
+        const cur = calcSeg(d.parcAtual, d.outrasDiv);
+        const nov = calcSeg(d.novaParcelaFies, d.outrasDiv);
+        const minRatio = Math.min(1, d.minExist / totalRef);
+        const minMarkerX = padL + barW - minRatio * barW;
+        const clampedMarkerX = Math.max(padL + 85, Math.min(w - padR - 85, minMarkerX));
+
+        const row1Y = 54;
+        const row2Y = 144;
+        const barH = 32;
+
+        const drawStack = (y, seg, title, fiesVal, sobraVal, fiesColor) => {
+          const w1 = (seg.fiesPct / 100) * barW;
+          const w2 = (seg.otherPct / 100) * barW;
+          const w3 = Math.max(0, barW - w1 - w2);
+          return `
+            <text x="${padL}" y="${y - 23}" font-size="12.5" font-weight="700" fill="${titleColor}">${title}</text>
+            <text x="${padL}" y="${y - 8}" font-size="11" font-weight="600" fill="${subColor}">FIES: ${fmtBRL(fiesVal)}  ·  Outras: ${fmtBRL(d.outrasDiv)}  ·  Sobra: ${fmtBRL(sobraVal)}</text>
+            <rect x="${padL}" y="${y}" width="${w1}" height="${barH}" rx="5" fill="${fiesColor}" />
+            ${w2 > 0 ? `<rect x="${padL + w1}" y="${y}" width="${w2}" height="${barH}" fill="#64748B" />` : ''}
+            <rect x="${padL + w1 + w2}" y="${y}" width="${w3}" height="${barH}" rx="5" fill="${sobraFill}" stroke="${sobraStroke}" />
+          `;
+        };
+
+        return `
+          <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparativo de comprometimento de renda">
+            ${drawStack(row1Y, cur, 'Situação Atual (Sistema Antigo)', d.parcAtual, d.sobraAtual, '#EF4444')}
+            ${drawStack(row2Y, nov, 'Sistema Novo (Lei 14.181/2021 · ' + $('pctSistemaNovo').value + '%)', d.novaParcelaFies, d.novaSobra, fiesNovoFill)}
+
+            <!-- Minimum Existential Reference Line (from right edge = minimum reserved sobra) -->
+            <line x1="${minMarkerX}" y1="${row1Y - 4}" x2="${minMarkerX}" y2="${row2Y + barH + 8}" stroke="${goldLine}" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="${clampedMarkerX}" y="${row2Y + barH + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${goldLine}">Reserva Mín. Existencial (${fmtBRL(d.minExist)})</text>
+
+            <!-- Legend -->
+            <rect x="${padL}" y="232" width="12" height="12" rx="3" fill="#EF4444" />
+            <text x="${padL + 17}" y="242" font-size="11" font-weight="600" fill="${legendColor}">FIES Atual</text>
+
+            <rect x="${padL + 95}" y="232" width="12" height="12" rx="3" fill="${fiesNovoFill}" />
+            <text x="${padL + 112}" y="242" font-size="11" font-weight="600" fill="${legendColor}">FIES Novo</text>
+
+            <rect x="${padL + 190}" y="232" width="12" height="12" rx="3" fill="#64748B" />
+            <text x="${padL + 207}" y="242" font-size="11" font-weight="600" fill="${legendColor}">Outras Dívidas</text>
+
+            <rect x="${padL + 310}" y="232" width="12" height="12" rx="3" fill="${sobraFill}" stroke="${sobraStroke}" />
+            <text x="${padL + 327}" y="242" font-size="11" font-weight="600" fill="${legendColor}">Sobra Mensal</text>
+          </svg>
+        `;
+      }
+
+      function renderIncomeChart(d) {
+        $('chartIncomeContainer').innerHTML = buildIncomeChartSvg(d, false);
+      }
+
+      // Preset Handlers
+      $('presetRegular').addEventListener('click', () => {
+        $('presetRegular').classList.add('selected');
+        $('presetMedicina').classList.remove('selected');
+        $('segValorMensal').value = 50;
+        $('segMeses').value = 23;
+        $('segModoCorrecao').value = 'MANUAL';
+        $('segCorrecaoPct').value = 35.31;
+        $('segUsarNoResumo').value = 'CALCULADO';
+        calculateAndRender();
+        updateCasesBadge();
+      });
+
+      $('presetMedicina').addEventListener('click', () => {
+        $('presetMedicina').classList.add('selected');
+        $('presetRegular').classList.remove('selected');
+        $('segValorMensal').value = 12.70;
+        $('segMeses').value = 306;
+        $('segModoCorrecao').value = 'MANUAL';
+        $('segCorrecaoPct').value = 92.99;
+        $('segUsarNoResumo').value = 'CALCULADO';
+        calculateAndRender();
+        updateCasesBadge();
+      });
+
+      function resetDefaults() {
+        activeCaseId = null;
+        $('anoContrato').value = '2014';
+        $('saldoDevedor').value = 65000;
+        $('dataAtual').value = new Date().toISOString().slice(0, 10);
+        $('situacaoContrato').value = 'INADIMPLENTE_360';
+        $('cadUnico').value = 'NAO';
+        $('prazoMaximo').value = 180;
+        $('parcelaMinima').value = 200;
+        $('modoJuros').value = 'REAL';
+        $('toggleManualContrato').checked = false;
+        $('manualJurosPrice').value = '';
+        $('manualJurosSimples').value = '';
+
+        $('segValorMensal').value = 50;
+        $('segMeses').value = 45;
+        $('segModoCorrecao').value = 'PERIODO';
+        $('segMesesCorrecao').value = 24;
+        $('segIpcaMensal').value = 0.38;
+        $('segJurosMora').value = 1.0;
+        $('segCorrecaoPct').value = 0;
+        $('segUsarNoResumo').value = 'CALCULADO';
+        $('segValorManualResumo').value = 4500;
+        $('presetRegular').classList.remove('selected');
+        $('presetMedicina').classList.remove('selected');
+
+        $('rendaMensal').value = 3000;
+        $('parcelaAtualFies').value = 1200;
+        $('outrasDividas').value = 0;
+        $('pctSistemaNovo').value = 10;
+        $('minimoExistencial').value = 600;
+        $('superMesesRetro').value = 0;
+        $('superModalidadeRetro').value = 'SIMPLES';
+        $('superIncluirRetroResumo').value = 'SIM';
+
+        calculateAndRender();
+        updateCasesBadge();
+      }
+
+      $('btnReset').addEventListener('click', resetDefaults);
+      $('btnPrintPdf').addEventListener('click', () => window.print());
+
+      document.querySelectorAll('button[data-retro-months]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('superMesesRetro').value = btn.dataset.retroMonths;
+          calculateAndRender();
+        });
+      });
+
+      // Persist & Load state
+      const watchedIds = [
+        'cliNome', 'cliContrato', 'cliBanco', 'cliAdvogado',
+        'anoContrato', 'saldoDevedor', 'dataAtual', 'situacaoContrato', 'cadUnico',
+        'prazoMaximo', 'parcelaMinima', 'modoJuros', 'toggleManualContrato',
+        'manualTaxa', 'manualMesesPagos', 'manualDesconto', 'manualJurosPrice', 'manualJurosSimples',
+        'segValorMensal', 'segMeses', 'segModoCorrecao', 'segMesesCorrecao', 'segIpcaMensal', 'segJurosMora', 'segCorrecaoPct', 'segUsarNoResumo', 'segValorManualResumo',
+        'rendaMensal', 'parcelaAtualFies', 'outrasDividas', 'pctSistemaNovo', 'minimoExistencial',
+        'superMesesRetro', 'superModalidadeRetro', 'superIncluirRetroResumo'
+      ];
+
+      function collectFormState() {
+        const state = {};
+        watchedIds.forEach((id) => {
+          const el = $(id);
+          state[id] = el.type === 'checkbox' ? el.checked : el.value;
+        });
+        return state;
+      }
+
+      function applyFormState(state) {
+        if (!state || typeof state !== 'object') return;
+        watchedIds.forEach((id) => {
+          if (state[id] !== undefined) {
+            const el = $(id);
+            if (el.type === 'checkbox') el.checked = !!state[id];
+            else el.value = state[id];
+          }
+        });
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            activeCaseId,
+            fields: collectFormState()
+          }));
+        } catch (_) {}
+      }
+
+      function restoreState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.fields) {
+            activeCaseId = parsed.activeCaseId || null;
+            applyFormState(parsed.fields);
+          } else {
+            applyFormState(parsed);
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // ---- Saved Cases (Local CRM) ----
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = $('appToast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+      }
+
+      function getSavedCases() {
+        try {
+          const raw = localStorage.getItem(CASES_STORAGE_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function setSavedCases(list) {
+        try {
+          localStorage.setItem(CASES_STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+        updateCasesBadge();
+      }
+
+      function updateCasesBadge() {
+        const cases = getSavedCases();
+        $('casesCountBadge').textContent = cases.length;
+        const activeFound = activeCaseId && cases.some((c) => c.id === activeCaseId);
+        $('activeCaseTag').style.display = activeFound ? 'inline-block' : 'none';
+        $('btnSaveAsNewCase').style.display = activeFound ? 'inline-block' : 'none';
+      }
+
+      function openCasesDrawer() {
+        const cases = getSavedCases();
+        const activeCase = activeCaseId ? cases.find((c) => c.id === activeCaseId) : null;
+        if (activeCase) {
+          $('caseTitleInput').value = activeCase.title;
+        } else {
+          const cli = ($('cliNome').value || '').trim();
+          const ano = $('anoContrato').value;
+          $('caseTitleInput').value = cli ? `${cli} — FIES ${ano}` : '';
+        }
+        renderCasesList();
+        $('casesBackdrop').classList.add('open');
+        $('casesDrawer').classList.add('open');
+        $('casesDrawer').setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCasesDrawer() {
+        $('casesBackdrop').classList.remove('open');
+        $('casesDrawer').classList.remove('open');
+        $('casesDrawer').setAttribute('aria-hidden', 'true');
+      }
+
+      function renderCasesList() {
+        const container = $('casesListContainer');
+        const query = ($('caseSearchInput').value || '').trim().toLowerCase();
+        const cases = getSavedCases().filter((c) => {
+          if (!query) return true;
+          const hay = [
+            c.title,
+            c.fields && c.fields.cliNome,
+            c.fields && c.fields.cliContrato,
+            c.fields && c.fields.cliBanco
+          ].join(' ').toLowerCase();
+          return hay.includes(query);
+        });
+
+        updateCasesBadge();
+
+        if (!cases.length) {
+          container.innerHTML = `<div class="empty-cases">${
+            query
+              ? 'Nenhum caso encontrado para o filtro informado.'
+              : 'Nenhum caso salvo ainda.<br/>Preencha uma simulação e clique em <strong>Salvar</strong> acima.'
+          }</div>`;
+          return;
+        }
+
+        container.innerHTML = cases.map((c) => {
+          const isCurrent = c.id === activeCaseId;
+          const dt = new Date(c.updatedAt || c.createdAt || Date.now());
+          const dateFmt = dt.toLocaleDateString('pt-BR') + ' ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          const bank = (c.fields && c.fields.cliBanco) || 'FIES';
+          const contract = (c.fields && c.fields.cliContrato) ? ` · Contrato: ${escapeHtml(c.fields.cliContrato)}` : '';
+          const s = c.summary || {};
+          const liqClass = (s.novoSaldoLiquido || 0) < 0 ? 'green' : '';
+
+          return `
+            <div class="case-card ${isCurrent ? 'active-case' : ''}" data-case-id="${escapeHtml(c.id)}">
+              <div class="case-card-top">
+                <div>
+                  <div class="case-name">${escapeHtml(c.title)}</div>
+                  <div class="case-meta">${escapeHtml(bank)}${contract} · ${dateFmt}</div>
+                </div>
+                ${isCurrent ? '<span class="badge badge-gold">Aberto</span>' : ''}
+              </div>
+              <div class="case-metrics">
+                <div>
+                  <div class="case-metric-label">Saldo Atual</div>
+                  <div class="case-metric-val">${fmtBRL(s.saldoAtual || 0)}</div>
+                </div>
+                <div>
+                  <div class="case-metric-label">Economia Total</div>
+                  <div class="case-metric-val green">${fmtBRL(s.economiaTotal || 0)}</div>
+                </div>
+                <div>
+                  <div class="case-metric-label">Saldo Líquido</div>
+                  <div class="case-metric-val ${liqClass}">${fmtBRL(s.novoSaldoLiquido || 0)}</div>
+                </div>
+              </div>
+              <div class="case-actions">
+                <button type="button" class="btn-case btn-case-primary" data-action="load" data-id="${escapeHtml(c.id)}">Carregar</button>
+                <button type="button" class="btn-case" data-action="duplicate" data-id="${escapeHtml(c.id)}">Duplicar</button>
+                <button type="button" class="btn-case btn-case-danger" data-action="delete" data-id="${escapeHtml(c.id)}">Excluir</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function saveCurrentCase(forceNew) {
+        const cases = getSavedCases();
+        const rawTitle = ($('caseTitleInput').value || '').trim();
+        const cliNome = ($('cliNome').value || '').trim();
+        const title = rawTitle || cliNome || `Simulação FIES ${$('anoContrato').value} (${fmtBRL(lastSummary.saldoAtual)})`;
+        const nowIso = new Date().toISOString();
+        const fields = collectFormState();
+        if (!fields.cliNome && rawTitle) {
+          fields.cliNome = rawTitle;
+          $('cliNome').value = rawTitle;
+        }
+
+        const existingIndex = !forceNew && activeCaseId ? cases.findIndex((c) => c.id === activeCaseId) : -1;
+
+        if (existingIndex >= 0) {
+          cases[existingIndex] = {
+            ...cases[existingIndex],
+            title,
+            updatedAt: nowIso,
+            fields,
+            summary: { ...lastSummary }
+          };
+          const [updated] = cases.splice(existingIndex, 1);
+          cases.unshift(updated);
+          setSavedCases(cases);
+          saveState();
+          renderCasesList();
+          showToast(`Caso "${title}" atualizado.`);
+        } else {
+          const newId = 'case_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          const newCase = {
+            id: newId,
+            title,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            fields,
+            summary: { ...lastSummary }
+          };
+          cases.unshift(newCase);
+          activeCaseId = newId;
+          $('caseTitleInput').value = title;
+          setSavedCases(cases);
+          saveState();
+          renderCasesList();
+          showToast(`Caso "${title}" salvo no histórico.`);
+        }
+      }
+
+      function loadSavedCase(id) {
+        const cases = getSavedCases();
+        const found = cases.find((c) => c.id === id);
+        if (!found) return;
+        activeCaseId = found.id;
+        applyFormState(found.fields);
+        calculateAndRender();
+        closeCasesDrawer();
+        showToast(`Caso "${found.title}" carregado.`);
+      }
+
+      function duplicateSavedCase(id) {
+        const cases = getSavedCases();
+        const found = cases.find((c) => c.id === id);
+        if (!found) return;
+        const nowIso = new Date().toISOString();
+        const copy = {
+          ...found,
+          id: 'case_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title: found.title + ' (Cópia)',
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          fields: { ...(found.fields || {}) },
+          summary: { ...(found.summary || {}) }
+        };
+        cases.unshift(copy);
+        setSavedCases(cases);
+        renderCasesList();
+        showToast(`Cópia criada: "${copy.title}".`);
+      }
+
+      function deleteSavedCase(id) {
+        const cases = getSavedCases();
+        const found = cases.find((c) => c.id === id);
+        if (!found) return;
+        const filtered = cases.filter((c) => c.id !== id);
+        if (activeCaseId === id) {
+          activeCaseId = null;
+          saveState();
+        }
+        setSavedCases(filtered);
+        renderCasesList();
+        showToast(`Caso "${found.title}" excluído.`);
+      }
+
+      function exportCasesBackup() {
+        const cases = getSavedCases();
+        if (!cases.length) {
+          showToast('Não há casos salvos para exportar.');
+          return;
+        }
+        const payload = {
+          app: 'Calculadora FIES — Mota Neto Sistemas Inteligentes',
+          exportedAt: new Date().toISOString(),
+          cases
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `casos-fies-mota-neto-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Backup exportado (${cases.length} caso(s)).`);
+      }
+
+      function importCasesBackup(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.cases) ? parsed.cases : null);
+            if (!incoming) throw new Error('Formato inválido');
+            const current = getSavedCases();
+            const byId = new Map(current.map((c) => [c.id, c]));
+            let importedCount = 0;
+            incoming.forEach((item) => {
+              if (item && item.fields && item.title) {
+                const id = item.id || ('case_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7));
+                byId.set(id, { ...item, id });
+                importedCount++;
+              }
+            });
+            const merged = [...byId.values()].sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+            setSavedCases(merged);
+            renderCasesList();
+            showToast(`Backup importado (${importedCount} caso(s)).`);
+          } catch (_) {
+            showToast('Arquivo de backup inválido.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      $('btnOpenCases').addEventListener('click', openCasesDrawer);
+      $('btnCloseCases').addEventListener('click', closeCasesDrawer);
+      $('casesBackdrop').addEventListener('click', closeCasesDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if ($('casesDrawer').classList.contains('open')) closeCasesDrawer();
+          if ($('reportPreviewBackdrop').classList.contains('open')) closeReportPreview();
+        }
+      });
+
+      $('btnSaveCase').addEventListener('click', () => saveCurrentCase(false));
+      $('btnSaveAsNewCase').addEventListener('click', () => saveCurrentCase(true));
+      $('caseSearchInput').addEventListener('input', renderCasesList);
+      $('btnExportBackup').addEventListener('click', exportCasesBackup);
+      $('btnImportBackup').addEventListener('click', () => $('importBackupFile').click());
+      $('importBackupFile').addEventListener('change', (e) => {
+        importCasesBackup(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      $('casesListContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'load') loadSavedCase(id);
+        else if (action === 'duplicate') duplicateSavedCase(id);
+        else if (action === 'delete') deleteSavedCase(id);
+      });
+
+      let lastScheduleData = { rows: [], pmtPrice: 0, avgParcelaSimples: 0, scaled: false };
+
+      function buildMonthlySchedule({ principal, annualRate, n, targetJurosPrice, targetJurosSimples, modoJuros }) {
+        if (principal <= 0 || n <= 0) {
+          return { rows: [], pmtPrice: 0, avgParcelaSimples: 0, totalPrice: 0, totalSimples: 0, scaled: false };
+        }
+        const i = annualRate / 12;
+        const rows = [];
+        let baseTotalPrice = 0;
+        let baseTotalSimples = 0;
+        let pmtPrice = principal / n;
+
+        if (i > 0) {
+          const factor = Math.pow(1 + i, n);
+          pmtPrice = principal * (i * factor) / (factor - 1);
+          baseTotalPrice = Math.max(0, pmtPrice * n - principal);
+          baseTotalSimples = modoJuros === 'PLANILHA_50'
+            ? baseTotalPrice * 0.5
+            : principal * i * ((n + 1) / 2);
+        }
+
+        const priceScale = baseTotalPrice > 0 ? targetJurosPrice / baseTotalPrice : 1;
+        const simplesScale = baseTotalSimples > 0 ? targetJurosSimples / baseTotalSimples : 1;
+        const scaled = Math.abs(priceScale - 1) > 0.005 || Math.abs(simplesScale - 1) > 0.005;
+
+        let saldo = principal;
+        const amortConst = principal / n;
+        let econAcum = 0;
+        let sumParcelaSimples = 0;
+
+        for (let mes = 1; mes <= n; mes++) {
+          const saldoInicial = saldo;
+          let jurosP = 0;
+          let amortP = amortConst;
+          let parcP = amortConst;
+
+          if (i > 0) {
+            jurosP = saldoInicial * i;
+            amortP = Math.min(saldoInicial, pmtPrice - jurosP);
+            if (mes === n) amortP = saldoInicial;
+            jurosP = jurosP * priceScale;
+            parcP = amortP + jurosP;
+          }
+
+          let jurosS = 0;
+          if (i > 0) {
+            jurosS = modoJuros === 'PLANILHA_50'
+              ? jurosP * (targetJurosPrice > 0 ? targetJurosSimples / targetJurosPrice : 0.5)
+              : (principal * (1 - (mes - 1) / n) * i) * simplesScale;
+          }
+          const parcS = amortConst + jurosS;
+          const econMes = jurosP - jurosS;
+          econAcum += econMes;
+          sumParcelaSimples += parcS;
+
+          rows.push({
+            mes,
+            saldoInicial,
+            amortPrice: amortP,
+            jurosPrice: jurosP,
+            parcelaPrice: parcP,
+            jurosSimples: jurosS,
+            parcelaSimples: parcS,
+            econMes,
+            econAcum
+          });
+
+          saldo = Math.max(0, saldoInicial - (i > 0 ? (pmtPrice - saldoInicial * i) : amortConst));
+        }
+
+        return {
+          rows,
+          pmtPrice: rows.length ? rows[0].parcelaPrice : 0,
+          avgParcelaSimples: rows.length ? sumParcelaSimples / rows.length : 0,
+          totalPrice: targetJurosPrice,
+          totalSimples: targetJurosSimples,
+          scaled
+        };
+      }
+
+      function renderScheduleTable(data) {
+        const pillsEl = $('scheduleSummaryPills');
+        const tbody = $('scheduleTableBody');
+        const noteEl = $('scheduleScaleNote');
+
+        if (!data.rows.length) {
+          pillsEl.innerHTML = '';
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:18px;color:var(--slate-500);">Sem parcelas restantes para exibir.</td></tr>';
+          noteEl.textContent = '';
+          return;
+        }
+
+        pillsEl.innerHTML = `
+          <span class="schedule-pill">Parcelas: <strong>${data.rows.length} meses</strong></span>
+          <span class="schedule-pill">Parcela Price: <strong>${fmtBRL(data.pmtPrice)}</strong></span>
+          <span class="schedule-pill">Parcela Média Simples: <strong>${fmtBRL(data.avgParcelaSimples)}</strong></span>
+          <span class="schedule-pill">Economia Acumulada: <strong style="color:var(--emerald-600);">${fmtBRL(data.totalPrice - data.totalSimples)}</strong></span>
+        `;
+
+        tbody.innerHTML = data.rows.map((r) => `
+          <tr>
+            <td>${r.mes}</td>
+            <td>${fmtBRL(r.saldoInicial)}</td>
+            <td>${fmtBRL(r.amortPrice)}</td>
+            <td>${fmtBRL(r.jurosPrice)}</td>
+            <td>${fmtBRL(r.parcelaPrice)}</td>
+            <td>${fmtBRL(r.jurosSimples)}</td>
+            <td>${fmtBRL(r.parcelaSimples)}</td>
+            <td class="col-green">${fmtBRL(r.econMes)}</td>
+            <td class="col-green">${fmtBRL(r.econAcum)}</td>
+          </tr>
+        `).join('');
+
+        noteEl.textContent = data.scaled
+          ? 'Nota: Os juros mensais foram ajustados proporcionalmente para refletir o total informado manualmente ou a fórmula simplificada selecionada.'
+          : 'Nota: Evolução calculada mês a mês pela Tabela Price (juros compostos) versus Método de Gauss (juros simples sobre amortização constante).';
+      }
+
+      function exportScheduleCsv() {
+        if (!lastScheduleData.rows.length) {
+          showToast('Não há memória de cálculo disponível para exportar.');
+          return;
+        }
+        const fmtCsvNum = (v) => Number(v || 0).toFixed(2).replace('.', ',');
+        const headers = [
+          'Mes',
+          'Saldo Inicial (R$)',
+          'Amortizacao Price (R$)',
+          'Juros Price (R$)',
+          'Parcela Price (R$)',
+          'Juros Simples (R$)',
+          'Parcela Simples (R$)',
+          'Economia no Mes (R$)',
+          'Economia Acumulada (R$)'
+        ];
+        const lines = [
+          headers.join(';'),
+          ...lastScheduleData.rows.map((r) => [
+            r.mes,
+            fmtCsvNum(r.saldoInicial),
+            fmtCsvNum(r.amortPrice),
+            fmtCsvNum(r.jurosPrice),
+            fmtCsvNum(r.parcelaPrice),
+            fmtCsvNum(r.jurosSimples),
+            fmtCsvNum(r.parcelaSimples),
+            fmtCsvNum(r.econMes),
+            fmtCsvNum(r.econAcum)
+          ].join(';'))
+        ];
+        const csvContent = '\uFEFF' + lines.join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const cli = ($('cliNome').value || '').trim().replace(/[^a-z0-9-_]+/gi, '-').toLowerCase();
+        a.href = url;
+        a.download = `memoria-calculo-fies${cli ? '-' + cli : ''}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Memória de cálculo exportada em CSV!');
+      }
+
+      function buildWhatsappText() {
+        const s = lastSummary;
+        const cliNome = ($('cliNome').value || '').trim();
+        const cliContrato = ($('cliContrato').value || '').trim();
+        const cliBanco = $('cliBanco').value;
+        const lines = [
+          '*SIMULAÇÃO PRELIMINAR — REVISÃO FIES*',
+          cliNome ? `*Cliente:* ${cliNome}` : null,
+          `*Agente Financeiro:* ${cliBanco}${cliContrato ? ' · Contrato: ' + cliContrato : ''}`,
+          '',
+          `• *Saldo Devedor Atual:* ${fmtBRL(s.saldoAtual)}`,
+          `• *Economia em Juros (Price → Simples):* ${fmtBRL(s.economiaJuros)}`,
+          `• *Desconto DESENROLA FIES (${fmtPct(s.descontoPct * 100)}):* ${fmtBRL(s.valorDesconto)}`,
+          `• *Saldo Após Revisão + Desenrola:* ${fmtBRL(s.saldoFinalDescontos)} (${s.qtdParcelas}x de ${fmtBRL(s.valorParcela)})`,
+          `• *Restituição Seguro Prestamista:* ${fmtBRL(s.segResumoFinal)}`,
+          s.retroConsiderado > 0
+            ? `• *Restituição Retroativa (${s.mesesRetro}m · ${s.modalidadeRetro === 'DOBRO' ? '2x CDC' : '1x'}):* ${fmtBRL(s.retroConsiderado)}`
+            : null,
+          '',
+          s.novoSaldoLiquido < 0
+            ? `✅ *Novo Saldo Líquido:* Quitável + crédito estimado de *${fmtBRL(Math.abs(s.novoSaldoLiquido))}*`
+            : `✅ *Novo Saldo Devedor Líquido:* *${fmtBRL(s.novoSaldoLiquido)}*`,
+          '',
+          '*Revisão de Parcelas (Lei do Superendividamento):*',
+          `• *Parcela Atual → Nova Parcela:* ${fmtBRL(s.parcAtual)} → *${fmtBRL(s.novaParcelaFies)}*`,
+          `• *Economia Mensal / Anual:* ${fmtBRL(s.reducaoMensal)}/mês (*${fmtBRL(s.economiaAnualParcelas)}/ano*)`,
+          '',
+          `💰 *Benefício Econômico Total Estimado (1º Ano):* *${fmtBRL(s.beneficio1Ano)}*`,
+          '',
+          '_Mota Neto Sistemas Inteligentes — Valores sujeitos à validação em extrato contratual._'
+        ];
+        return lines.filter((l) => l !== null).join('\n');
+      }
+
+      async function copyWhatsappSummary() {
+        const text = buildWhatsappText();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error('Fallback');
+          }
+          showToast('Resumo copiado para colar no WhatsApp!');
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Resumo copiado para colar no WhatsApp!');
+        }
+      }
+
+      function buildExecutiveReportHtml(r) {
+        const cliNome = escapeHtml(($('cliNome').value || '').trim() || 'Não informado');
+        const cliContrato = escapeHtml(($('cliContrato').value || '').trim() || 'Não informado');
+        const cliBanco = escapeHtml($('cliBanco').value || 'Caixa Econômica Federal');
+        const cliAdv = escapeHtml(($('cliAdvogado').value || '').trim() || 'Mota Neto Sistemas Inteligentes');
+        const econPct = r.saldoAtual > 0 ? (r.economiaTotal / r.saldoAtual) * 100 : 0;
+        const debtSvg = buildDebtChartSvg({
+          saldoAtual: r.saldoAtual,
+          economiaJuros: r.economiaJuros,
+          valorDesconto: r.valorDesconto,
+          segResumoFinal: r.segResumoFinal,
+          saldoFinalDescontos: r.saldoFinalDescontos,
+          novoSaldoLiquido: r.novoSaldoLiquido
+        }, true);
+        const incomeSvg = buildIncomeChartSvg({
+          renda: r.renda,
+          parcAtual: r.parcAtual,
+          outrasDiv: r.outrasDiv,
+          sobraAtual: r.sobraAtual,
+          novaParcelaFies: r.novaParcelaFies,
+          novaSobra: r.novaSobra,
+          minExist: r.minExist
+        }, true);
+
+        return `
+          <div class="exec-header">
+            <div>
+              <div class="exec-brand">MOTA NETO SISTEMAS INTELIGENTES</div>
+              <div class="exec-doc-title">Parecer Técnico Preliminar — Revisão Contratual FIES</div>
+            </div>
+            <div class="exec-meta-right">
+              <div><strong>Emitido em:</strong> ${reportIssuedAt()}</div>
+              <div>Revisão Price × Simples · DESENROLA FIES · Seguro · Lei 14.181/2021</div>
+            </div>
+          </div>
+
+          <div class="exec-info-grid">
+            <div>
+              <div class="exec-info-item-label">Cliente</div>
+              <div class="exec-info-item-val">${cliNome}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Contrato / Processo</div>
+              <div class="exec-info-item-val">${cliContrato}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Agente Financeiro</div>
+              <div class="exec-info-item-val">${cliBanco}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Responsável Técnico</div>
+              <div class="exec-info-item-val">${cliAdv}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Contrato FIES</div>
+              <div class="exec-info-item-val">${escapeHtml(r.anoLabel)}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Situação / CadÚnico</div>
+              <div class="exec-info-item-val">${escapeHtml(r.situacaoLabel)} · CadÚnico: ${r.cadUnicoLabel}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Data Referência</div>
+              <div class="exec-info-item-val">${r.dataRef}</div>
+            </div>
+            <div>
+              <div class="exec-info-item-label">Metodologia de Juros</div>
+              <div class="exec-info-item-val">${escapeHtml(r.modoLabel)} (${fmtPct(r.taxaAnual * 100)} a.a.)</div>
+            </div>
+          </div>
+
+          <div class="exec-kpi-row">
+            <div class="exec-kpi">
+              <div class="exec-kpi-l">Saldo Devedor Atual</div>
+              <div class="exec-kpi-v">${fmtBRL(r.saldoAtual)}</div>
+              <div class="exec-kpi-s">${r.mesesPagos} pagos · ${r.parcelasRestantes} rest.</div>
+            </div>
+            <div class="exec-kpi green">
+              <div class="exec-kpi-l">Economia (Juros + Desenrola)</div>
+              <div class="exec-kpi-v green">${fmtBRL(r.economiaTotal)}</div>
+              <div class="exec-kpi-s">Redução de ${fmtPct(econPct)} sobre saldo</div>
+            </div>
+            <div class="exec-kpi gold">
+              <div class="exec-kpi-l">Economia Anual Parcelas</div>
+              <div class="exec-kpi-v">${fmtBRL(r.economiaAnualParcelas)}</div>
+              <div class="exec-kpi-s">Redução: ${fmtBRL(r.reducaoMensal)}/mês</div>
+            </div>
+            <div class="exec-kpi green">
+              <div class="exec-kpi-l">Novo Saldo Devedor Líquido</div>
+              <div class="exec-kpi-v ${r.novoSaldoLiquido < 0 ? 'green' : ''}">${fmtBRL(r.novoSaldoLiquido)}</div>
+              <div class="exec-kpi-s">${r.novoSaldoLiquido < 0 ? 'Quitável + crédito ' + fmtBRL(Math.abs(r.novoSaldoLiquido)) : 'Após deduções e restituições'}</div>
+            </div>
+          </div>
+
+          <div class="exec-two-col">
+            <div class="exec-box">
+              <div class="exec-box-head">1. Revisão Contratual (Price → Simples) &amp; DESENROLA FIES</div>
+              <table class="exec-table">
+                <tbody>
+                  <tr><td>Saldo Base / Início Amortização Est.</td><td>${fmtBRL(r.saldoAtual)} (Ano ${r.anoInicio})</td></tr>
+                  <tr><td>Total de Juros (Tabela Price)</td><td>${fmtBRL(r.jurosPrice)}</td></tr>
+                  <tr><td>Total de Juros (Juros Simples)</td><td>${fmtBRL(r.jurosSimples)}</td></tr>
+                  <tr class="exec-hl-green"><td>Economia em Juros (Expurgo Anatocismo)</td><td>${fmtBRL(r.economiaJuros)}</td></tr>
+                  <tr><td>Saldo Devedor após Juros Simples</td><td>${fmtBRL(r.saldoAposJuros)}</td></tr>
+                  <tr><td>Desconto DESENROLA (${fmtPct(r.desenrolaPct * 100)})</td><td>${fmtBRL(r.valorDesconto)}</td></tr>
+                  <tr class="exec-hl-navy"><td>Saldo Final Após Descontos</td><td>${fmtBRL(r.saldoFinalDescontos)}</td></tr>
+                  <tr><td>Parcelamento Estimado (Mín. ${fmtBRL(r.parcelaMinima)})</td><td>${r.qtdParcelas}x de ${fmtBRL(r.valorParcela)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="exec-box">
+              <div class="exec-box-head">2. Seguro Prestamista &amp; 3. Superendividamento</div>
+              <table class="exec-table">
+                <tbody>
+                  <tr><td>Seguro Prestamista (${fmtBRL(r.segMensal)}/mês × ${r.segMeses}m)</td><td>${fmtBRL(r.segSimples)}</td></tr>
+                  <tr><td>Seguro em Dobro (Art. 42 CDC) / Corrigido</td><td>${fmtBRL(r.segDobro)} / ${fmtBRL(r.segCorrigido)}</td></tr>
+                  <tr class="exec-hl-green"><td>Restituição Seguro Considerada</td><td>${fmtBRL(r.segResumoFinal)}</td></tr>
+                  <tr><td>Renda Bruta / Outras Dívidas</td><td>${fmtBRL(r.renda)} / ${fmtBRL(r.outrasDiv)}</td></tr>
+                  <tr><td>Parcela Atual → Nova (${r.pctNovo}% renda)</td><td>${fmtBRL(r.parcAtual)} → ${fmtBRL(r.novaParcelaFies)}</td></tr>
+                  <tr><td>Comprometimento (Atual → Novo)</td><td>${r.renda > 0 ? fmtPct(r.compAtual * 100) : '0%'} → ${fmtPct(r.novoComp * 100)}</td></tr>
+                  <tr><td>Mínimo Existencial (${fmtBRL(r.minExist)})</td><td>${r.minimoPreservado ? 'PRESERVADO' : 'VIOLADO'}</td></tr>
+                  <tr class="exec-hl-green"><td>Retroativo (${r.mesesRetro}m · ${r.modalidadeRetro === 'DOBRO' ? '2x CDC' : '1x'})</td><td>${fmtBRL(r.retroConsiderado)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="exec-charts-grid">
+            <div class="exec-chart-card">
+              <div class="exec-chart-title">Impacto na Dívida: Saldo Atual até Saldo Líquido</div>
+              <div class="svg-wrap">${debtSvg}</div>
+            </div>
+            <div class="exec-chart-card">
+              <div class="exec-chart-title">Orçamento Mensal: Atual vs. Lei 14.181/2021</div>
+              <div class="svg-wrap">${incomeSvg}</div>
+            </div>
+          </div>
+
+          <div class="exec-box">
+            <div class="exec-box-head">4. Quadro Resumo Consolidado</div>
+            <table class="exec-table">
+              <tbody>
+                <tr><td>Saldo Devedor Atual</td><td>${fmtBRL(r.saldoAtual)}</td></tr>
+                <tr class="exec-hl-green"><td>(-) Economia na Revisão de Juros (Price → Juros Simples)</td><td>- ${fmtBRL(r.economiaJuros)}</td></tr>
+                <tr class="exec-hl-green"><td>(-) Desconto DESENROLA FIES (${escapeHtml(r.desenrolaDesc)})</td><td>- ${fmtBRL(r.valorDesconto)}</td></tr>
+                <tr><td>(=) Saldo Devedor após Revisão + Desenrola</td><td>${fmtBRL(r.saldoFinalDescontos)}</td></tr>
+                <tr class="exec-hl-green"><td>(-) Restituição Seguro Prestamista (Venda Casada · Art. 39, I e Art. 42 CDC)</td><td>- ${fmtBRL(r.segResumoFinal)}</td></tr>
+                ${r.retroAbateSaldo > 0 ? `<tr class="exec-hl-green"><td>(-) Retroativo Superendividamento (${r.mesesRetro} meses · ${r.modalidadeRetro === 'DOBRO' ? '2x' : '1x'})</td><td>- ${fmtBRL(r.retroAbateSaldo)}</td></tr>` : ''}
+                <tr class="exec-hl-navy"><td>NOVO SALDO DEVEDOR LÍQUIDO</td><td>${fmtBRL(r.novoSaldoLiquido)}</td></tr>
+                <tr><td>Economia Anual nas Parcelas (12 meses × ${fmtBRL(r.reducaoMensal)}/mês)</td><td>${fmtBRL(r.economiaAnualParcelas)}</td></tr>
+                <tr class="exec-hl-green"><td>Benefício Econômico Total Estimado (1º Ano)</td><td>${fmtBRL(r.beneficio1Ano)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exec-legal-foot">
+            <span><strong>Fundamentação:</strong> Substituição Price→Simples (expurgo de anatocismo), Resolução CG-FIES nº 55/2023, CDC Arts. 39-I, 42 § único, 51-IV e 104-A, Lei 14.181/2021 e Decreto 11.567/2023.</span>
+            <span style="white-space:nowrap;"><strong>Mota Neto Sistemas Inteligentes</strong></span>
+          </div>
+        `;
+      }
+
+      function renderExecutiveReport(r) {
+        const html = buildExecutiveReportHtml(r);
+        $('printReportSheet').innerHTML = html;
+        if ($('reportPreviewBackdrop').classList.contains('open')) {
+          $('reportPreviewBody').innerHTML = html;
+        }
+      }
+
+      function openReportPreview() {
+        $('reportPreviewBody').innerHTML = $('printReportSheet').innerHTML;
+        $('reportPreviewBackdrop').classList.add('open');
+        $('reportPreviewBackdrop').setAttribute('aria-hidden', 'false');
+      }
+
+      function closeReportPreview() {
+        $('reportPreviewBackdrop').classList.remove('open');
+        $('reportPreviewBackdrop').setAttribute('aria-hidden', 'true');
+      }
+
+      $('btnPreviewParecer').addEventListener('click', openReportPreview);
+      $('btnClosePreview').addEventListener('click', closeReportPreview);
+      $('btnModalPrint').addEventListener('click', () => window.print());
+      $('reportPreviewBackdrop').addEventListener('click', (e) => {
+        if (e.target === $('reportPreviewBackdrop')) closeReportPreview();
+      });
+
+      $('btnCopyWhatsapp').addEventListener('click', copyWhatsappSummary);
+      $('btnCopyWhatsappResumo').addEventListener('click', copyWhatsappSummary);
+      $('btnExportCsv').addEventListener('click', exportScheduleCsv);
+      $('btnToggleSchedule').addEventListener('click', () => {
+        const wrap = $('scheduleBodyWrap');
+        const isOpen = wrap.style.display !== 'none';
+        wrap.style.display = isOpen ? 'none' : 'block';
+        $('btnToggleSchedule').textContent = isOpen ? 'Mostrar Tabela Completa ▾' : 'Ocultar Tabela ▴';
+      });
+
+      watchedIds.forEach((id) => {
+        const el = $(id);
+        el.addEventListener('input', calculateAndRender);
+        el.addEventListener('change', calculateAndRender);
+      });
+
+      function syncTopbarHeight() {
+        const header = document.querySelector('.topbar');
+        if (header) {
+          document.documentElement.style.setProperty('--topbar-h', header.getBoundingClientRect().height + 'px');
+        }
+      }
+      window.addEventListener('resize', syncTopbarHeight);
+      syncTopbarHeight();
+
+      // Theme Toggle (Dark Mode Tech Bandeira do Brasil / Light Mode)
+      const THEME_STORAGE_KEY = 'mota_neto_theme_v1';
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('theme-light', isLight);
+        $('themeToggleIcon').textContent = isLight ? '🌙' : '☀️';
+        $('themeToggleLabel').textContent = isLight ? 'Modo Escuro' : 'Modo Claro';
+        try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch (_) {}
+      }
+
+      $('btnThemeToggle').addEventListener('click', () => {
+        const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+        applyTheme(next);
+        calculateAndRender();
+      });
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+      } catch (_) {
+        applyTheme('dark');
+      }
+
+      if (!restoreState()) {
+        resetDefaults();
+      } else {
+        calculateAndRender();
+        updateCasesBadge();
+      }
+      updateCasesBadge();
+    })();
+  </script>
+</body>
+</html>
