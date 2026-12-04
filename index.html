@@ -477,15 +477,15 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .kpi-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      padding: 13px 16px;
       box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
@@ -563,8 +563,8 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -572,14 +572,14 @@
       position: relative;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     /* Trilho horizontal contínuo ligando os círculos 1-4 */
     .stepper-nav::before {
       content: "";
       position: absolute;
-      top: 25px;
+      top: 22px;
       left: 12.5%;
       right: 12.5%;
       height: 2px;
@@ -594,8 +594,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 6px;
-      padding: 10px 10px 12px;
+      gap: 5px;
+      padding: 8px 10px 10px;
       background: transparent;
       border: 1.5px solid transparent;
       border-radius: var(--radius-md);
@@ -1902,6 +1902,527 @@
       font-weight: 700;
     }
 
+    /* =========================================================
+       REDESIGN TAB 1: SPLIT CARD UNIFICADO + PÍLULAS + HERO + MINI-CARDS
+       ========================================================= */
+    .split-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .split-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--br-green) 0%, var(--br-yellow) 50%, var(--br-blue) 100%);
+      opacity: 0.9;
+      z-index: 2;
+    }
+
+    .split-col {
+      padding: 26px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .split-col-left {
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .split-col-right {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.02) 0%, rgba(37, 99, 235, 0.03) 100%);
+    }
+
+    body.theme-light .split-col-right {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+    }
+
+    .split-head {
+      margin-bottom: 2px;
+    }
+
+    .split-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--heading-color);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .split-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .split-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 16px;
+    }
+
+    .split-form-grid .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Segmented Controls (Pílulas segmentadas) */
+    .seg-control {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 5px;
+      padding: 4px;
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    body.theme-light .seg-control {
+      background: #F1F5F9;
+      border-color: #E2E8F0;
+    }
+
+    .seg-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seg-pill:hover {
+      color: var(--text-primary);
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .seg-pill.active {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.48);
+    }
+
+    .seg-control.seg-full .seg-pill {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* Quick Seguro Prestamista Box */
+    .quick-seguro-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-top: 2px;
+    }
+
+    body.theme-light .quick-seguro-box {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+
+    .quick-seguro-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .quick-seguro-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .quick-seguro-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .quick-seguro-link {
+      background: transparent;
+      border: none;
+      color: var(--br-blue-bright);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 2px 0;
+    }
+
+    body.theme-light .quick-seguro-link {
+      color: var(--br-blue);
+    }
+
+    .quick-seguro-link:hover {
+      text-decoration: underline;
+    }
+
+    .quick-seguro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-seguro-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quick-seguro-card:hover {
+      border-color: var(--br-green);
+      transform: translateY(-1px);
+    }
+
+    .quick-seguro-card.active {
+      border-color: var(--br-green);
+      background: var(--hl-green-bg);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+    }
+
+    .quick-seguro-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .quick-seguro-val {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--br-green-bright);
+      letter-spacing: -0.015em;
+    }
+
+    body.theme-light .quick-seguro-val {
+      color: var(--emerald-600);
+    }
+
+    .quick-seguro-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--hl-green-text);
+    }
+
+    /* Right Column: Hero Economia Banner */
+    .hero-economy-box {
+      background: var(--hl-green-bg);
+      border: 1.5px solid var(--hl-green-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hero-economy-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hl-green-text);
+    }
+
+    .hero-economy-value {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(1.85rem, 2.7vw, 2.3rem);
+      font-weight: 800;
+      color: var(--br-green-bright);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.theme-light .hero-economy-value {
+      color: var(--emerald-600);
+    }
+
+    .hero-economy-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--hl-green-text);
+      opacity: 0.9;
+    }
+
+    /* Clean 4-Line Summary Ledger */
+    .result-ledger {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    body.theme-light .result-ledger {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .ledger-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .ledger-val {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .ledger-row.is-deduction .ledger-val {
+      color: var(--hl-danger-text);
+    }
+
+    .ledger-divider {
+      border: none;
+      border-top: 1px dashed var(--border-strong);
+      margin: 2px 0;
+    }
+
+    .ledger-row.is-total {
+      padding-top: 2px;
+      font-size: 0.98rem;
+    }
+
+    .ledger-row.is-total .ledger-label {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .ledger-row.is-total .ledger-val {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--br-blue-bright);
+    }
+
+    body.theme-light .ledger-row.is-total .ledger-val {
+      color: var(--br-blue);
+    }
+
+    /* Payment Conditions (2 Mini-Cards) */
+    .payment-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .payment-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .payment-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .payment-mini-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    body.theme-light .payment-mini-card {
+      background: #F8FAFC;
+      border-color: #E2E8F0;
+    }
+
+    .payment-mini-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .payment-mini-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .mini-auto-btn {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: var(--br-blue-bright);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      cursor: pointer;
+    }
+
+    body.theme-light .mini-auto-btn {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border-color: #BFDBFE;
+    }
+
+    .payment-input-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .payment-input-row input[type="number"] {
+      width: 72px;
+      padding: 6px 8px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--br-blue-bright);
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    body.theme-light .payment-input-row input[type="number"] {
+      color: var(--br-blue);
+    }
+
+    .payment-max-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .payment-mini-value {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--br-blue-bright);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.theme-light .payment-mini-value {
+      color: var(--br-blue);
+    }
+
+    .payment-mini-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Collapsible Advanced & Technical Sections */
+    .collapse-box {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+
+    .collapse-toggle-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      border-color: var(--br-blue-bright);
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+    }
+
+    .collapse-panel {
+      display: none;
+      margin-top: 12px;
+      padding-top: 6px;
+    }
+
+    .collapse-panel.open {
+      display: block;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @media (max-width: 980px) {
+      .split-card { grid-template-columns: 1fr; }
+      .split-col-left { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    }
+
+    @media (max-width: 600px) {
+      .split-col { padding: 18px 16px; }
+      .split-form-grid, .quick-seguro-grid, .payment-cards-grid { grid-template-columns: 1fr; }
+    }
+
     @media print {
       .table-scroll {
         max-height: none;
@@ -2051,147 +2572,184 @@
          TAB 1: REVISÃO CONTRATUAL (PRICE -> SIMPLES) + DESENROLA
          ========================================================= -->
     <section class="section-panel screen-only active" id="tab-revisao">
-      <div class="two-col">
-        <!-- Left: Inputs agrupados por proximidade semântica -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Dados do Contrato FIES</div>
-              <div class="card-subtitle">Substituição de Tabela Price por Juros Simples e Desconto DESENROLA FIES</div>
+      <div class="split-card">
+        <!-- LEFT COLUMN: DADOS DO CONTRATO -->
+        <div class="split-col split-col-left">
+          <div class="split-head">
+            <h2 class="split-title">Dados do contrato</h2>
+            <p class="split-subtitle">Informe os parâmetros do financiamento para o recálculo em tempo real.</p>
+          </div>
+
+          <div id="desenrolaEligibilityAlert"></div>
+
+          <div class="split-form-grid">
+            <div class="form-group">
+              <label for="anoContrato">Ano do Contrato:</label>
+              <select id="anoContrato">
+                <option value="2010">2010 (3,40% a.a.)</option>
+                <option value="2011">2011 (3,40% a.a.)</option>
+                <option value="2012">2012 (3,40% a.a.)</option>
+                <option value="2013">2013 (3,40% a.a.)</option>
+                <option value="2014" selected>2014 (3,40% a.a.)</option>
+                <option value="2015-1">2015 · 1º Sem. (3,40% a.a.)</option>
+                <option value="2015-2">2015 · 2º Sem. (6,50% a.a.)</option>
+                <option value="2016">2016 (6,50% a.a.)</option>
+                <option value="2017">2017 (6,50% a.a.)</option>
+                <option value="2018">2018+ · Novo FIES (IPCA / 0%)</option>
+                <option value="2020">2020 · Simulação (3,40% a.a.)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dataAtual">Data Atual:</label>
+              <input type="date" id="dataAtual" value="2026-10-27" />
+            </div>
+
+            <div class="form-group">
+              <label for="saldoDevedor">Saldo Devedor Atual:</label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="saldoDevedor" min="0" step="100" value="65000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Condição do Benefício:</label>
+              <div class="seg-control" id="segBeneficioGroup" role="group" aria-label="Condição do Benefício">
+                <button type="button" class="seg-pill" data-tier="12" title="Adimplente ou &gt;90 dias à vista">12%</button>
+                <button type="button" class="seg-pill active" data-tier="77" title="Inadimplente &gt;360 dias sem CadÚnico">77%</button>
+                <button type="button" class="seg-pill" data-tier="92" title="Inadimplente &gt;360 dias com CadÚnico">92%</button>
+                <button type="button" class="seg-pill" data-tier="99" title="Inadimplente &gt;5 anos com CadÚnico">99%</button>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Situação do Contrato:</label>
+              <div class="seg-control seg-full" id="segSituacaoGroup" role="group" aria-label="Situação do Contrato">
+                <button type="button" class="seg-pill active" data-sit="INADIMPLENTE">INADIMPLENTE</button>
+                <button type="button" class="seg-pill" data-sit="ADIMPLENTE">ADIMPLENTE</button>
+              </div>
             </div>
           </div>
-          <div class="card-body">
-            <div id="desenrolaEligibilityAlert"></div>
 
-            <!-- Cluster 1: Identificação e Saldo -->
-            <div class="form-cluster">
-              <div class="cluster-title">Identificação e Saldo Base</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="anoContrato">Ano do Contrato FIES</label>
-                  <select id="anoContrato">
-                    <option value="2010">2010 (3,40% a.a.)</option>
-                    <option value="2011">2011 (3,40% a.a.)</option>
-                    <option value="2012">2012 (3,40% a.a.)</option>
-                    <option value="2013">2013 (3,40% a.a.)</option>
-                    <option value="2014" selected>2014 (3,40% a.a.)</option>
-                    <option value="2015-1">2015 · 1º Semestre (3,40% a.a.)</option>
-                    <option value="2015-2">2015 · 2º Semestre (6,50% a.a.)</option>
-                    <option value="2016">2016 (6,50% a.a.)</option>
-                    <option value="2017">2017 (6,50% a.a.)</option>
-                    <option value="2018">2018+ · Novo FIES (IPCA / 0%)</option>
-                    <option value="2020">2020 · Simulação (3,40% a.a.)</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="dataAtual">Data de Referência</label>
-                  <input type="date" id="dataAtual" value="2026-10-27" />
-                </div>
-
-                <div class="form-group full">
-                  <label for="saldoDevedor">Saldo Devedor Atual</label>
-                  <div class="input-prefix-wrap">
-                    <span class="input-prefix">R$</span>
-                    <input type="number" id="saldoDevedor" min="0" step="100" value="21000" />
-                  </div>
-                </div>
+          <!-- Quick Select: Seguro Prestamista (Venda Casada) -->
+          <div class="quick-seguro-box">
+            <div class="quick-seguro-head">
+              <div>
+                <div class="quick-seguro-title">Seguro Prestamista (Venda Casada)</div>
+                <div class="quick-seguro-desc">Valores médios cobrados indevidamente que podem ser recuperados: Restituição</div>
               </div>
+              <button type="button" class="quick-seguro-link" id="btnGoTabSeguro">Detalhar (IPCA + 1%) →</button>
             </div>
-
-            <!-- Cluster 2: Enquadramento DESENROLA FIES -->
-            <div class="form-cluster">
-              <div class="cluster-title">Enquadramento DESENROLA FIES</div>
-              <div class="form-grid">
-                <div class="form-group">
-                  <label for="situacaoContrato">Situação do Contrato</label>
-                  <select id="situacaoContrato">
-                    <option value="ADIMPLENTE">Adimplente / Em dia (12% à vista)</option>
-                    <option value="INADIMPLENTE_90">Inadimplente &gt; 90 dias (12% + perdão encargos)</option>
-                    <option value="INADIMPLENTE_360" selected>Inadimplente &gt; 360 dias (77% / 92%)</option>
-                    <option value="INADIMPLENTE_5ANOS">Inadimplente &gt; 5 anos (77% / 99%)</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="cadUnico">CadÚnico / Auxílio Emergencial</label>
-                  <select id="cadUnico">
-                    <option value="NAO" selected>NÃO</option>
-                    <option value="SIM">SIM (Inscrito CadÚnico / Auxílio)</option>
-                  </select>
-                </div>
-              </div>
+            <div class="quick-seguro-grid">
+              <button type="button" class="quick-seguro-card" id="quickSeguroRegular">
+                <div class="quick-seguro-name"><span>🎓</span><span>Cursos Regulares</span></div>
+                <div class="quick-seguro-val">R$ 4.500,00</div>
+                <span class="quick-seguro-badge">Estimativa em dobro</span>
+              </button>
+              <button type="button" class="quick-seguro-card" id="quickSeguroMedicina">
+                <div class="quick-seguro-name"><span>🩺</span><span>Medicina</span></div>
+                <div class="quick-seguro-val">R$ 15.000,00</div>
+                <span class="quick-seguro-badge">Estimativa em dobro</span>
+              </button>
             </div>
+          </div>
 
-            <!-- Cluster 3: Parâmetros de Cálculo & Parcelamento -->
-            <div class="form-cluster">
-              <div class="cluster-title">Parâmetros de Juros &amp; Parcelamento</div>
-              <div class="form-grid">
-                <div class="form-group full">
-                  <label for="modoJuros">Metodologia de Juros <span class="auto-pill">Regra</span></label>
-                  <select id="modoJuros">
-                    <option value="REAL" selected>Financeiro Real (Price vs. Gauss / Simples)</option>
-                    <option value="PLANILHA_50">Expurgo 50% sobre Tabela Price Real</option>
-                    <option value="PLANILHA_EXATA">Fórmula da Planilha (Saldo × Taxa × 12 · 50%)</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="prazoMaximo">Prazo Total / Máximo (meses)</label>
-                  <input type="number" id="prazoMaximo" min="12" max="240" step="1" value="180" />
-                </div>
-
-                <div class="form-group">
-                  <label for="parcelaMinima">Parcela Mínima (R$)</label>
-                  <div class="input-prefix-wrap">
-                    <span class="input-prefix">R$</span>
-                    <input type="number" id="parcelaMinima" min="50" step="10" value="200" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Manual Overrides -->
-            <div class="override-box">
-              <div class="switch-row">
-                <span>Editar manualmente Taxa de Juros, Meses Pagos, Desconto ou Juros</span>
-                <label class="switch">
-                  <input type="checkbox" id="toggleManualContrato" />
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div id="manualContratoFields" style="display:none; margin-top:12px;">
+          <!-- Collapsible: Enquadramento Fino, Metodologia & Edição Manual -->
+          <div class="collapse-box">
+            <button type="button" class="collapse-toggle-btn" id="btnToggleAdvancedParams" aria-expanded="false">
+              <span>Parâmetros avançados &amp; edição manual</span>
+              <span id="advancedParamsIcon">▾</span>
+            </button>
+            <div class="collapse-panel" id="advancedParamsPanel">
+              <div class="form-cluster" style="margin-bottom:12px;">
+                <div class="cluster-title">Enquadramento Fino DESENROLA</div>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="manualTaxa">Taxa Anual (% a.a.)</label>
-                    <div class="input-suffix-wrap">
-                      <input type="number" id="manualTaxa" min="0" max="50" step="0.1" value="3.4" />
-                      <span class="input-suffix">%</span>
-                    </div>
+                    <label for="situacaoContrato">Situação Detalhada</label>
+                    <select id="situacaoContrato">
+                      <option value="ADIMPLENTE">Adimplente / Em dia (12% à vista)</option>
+                      <option value="INADIMPLENTE_90">Inadimplente &gt; 90 dias (12% + perdão encargos)</option>
+                      <option value="INADIMPLENTE_360" selected>Inadimplente &gt; 360 dias (77% / 92%)</option>
+                      <option value="INADIMPLENTE_5ANOS">Inadimplente &gt; 5 anos (77% / 99%)</option>
+                    </select>
                   </div>
                   <div class="form-group">
-                    <label for="manualMesesPagos">Meses Já Pagos</label>
-                    <input type="number" id="manualMesesPagos" min="0" max="240" step="1" value="5" />
+                    <label for="cadUnico">CadÚnico / Auxílio Emergencial</label>
+                    <select id="cadUnico">
+                      <option value="NAO" selected>NÃO</option>
+                      <option value="SIM">SIM (Inscrito CadÚnico / Auxílio)</option>
+                    </select>
                   </div>
-                  <div class="form-group">
-                    <label for="manualDesconto">Desconto Desenrola (%)</label>
-                    <div class="input-suffix-wrap">
-                      <input type="number" id="manualDesconto" min="0" max="100" step="0.1" value="77" />
-                      <span class="input-suffix">%</span>
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label for="manualJurosPrice">Juros Tabela Price (R$, opcional)</label>
-                    <div class="input-prefix-wrap">
-                      <span class="input-prefix">R$</span>
-                      <input type="number" id="manualJurosPrice" min="0" step="10" placeholder="Auto" />
-                    </div>
-                  </div>
+                </div>
+              </div>
+
+              <div class="form-cluster" style="margin-bottom:12px;">
+                <div class="cluster-title">Metodologia de Juros &amp; Parcelamento</div>
+                <div class="form-grid">
                   <div class="form-group full">
-                    <label for="manualJurosSimples">Juros Simples (R$, opcional — se vazio usa metodologia acima)</label>
+                    <label for="modoJuros">Metodologia de Juros <span class="auto-pill">Regra</span></label>
+                    <select id="modoJuros">
+                      <option value="REAL" selected>Financeiro Real (Price vs. Gauss / Simples)</option>
+                      <option value="PLANILHA_50">Expurgo 50% sobre Tabela Price Real</option>
+                      <option value="PLANILHA_EXATA">Fórmula da Planilha (Saldo × Taxa × 12 · 50%)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="prazoMaximo">Prazo Total / Máximo (meses)</label>
+                    <input type="number" id="prazoMaximo" min="12" max="240" step="1" value="180" />
+                  </div>
+                  <div class="form-group">
+                    <label for="parcelaMinima">Parcela Mínima (R$)</label>
                     <div class="input-prefix-wrap">
                       <span class="input-prefix">R$</span>
-                      <input type="number" id="manualJurosSimples" min="0" step="10" placeholder="Auto" />
+                      <input type="number" id="parcelaMinima" min="50" step="10" value="200" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="override-box" style="margin-top:0;">
+                <div class="switch-row">
+                  <span>Editar manualmente Taxa, Meses Pagos, Desconto ou Juros</span>
+                  <label class="switch">
+                    <input type="checkbox" id="toggleManualContrato" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div id="manualContratoFields" style="display:none; margin-top:12px;">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="manualTaxa">Taxa Anual (% a.a.)</label>
+                      <div class="input-suffix-wrap">
+                        <input type="number" id="manualTaxa" min="0" max="50" step="0.1" value="3.4" />
+                        <span class="input-suffix">%</span>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="manualMesesPagos">Meses Já Pagos</label>
+                      <input type="number" id="manualMesesPagos" min="0" max="240" step="1" value="5" />
+                    </div>
+                    <div class="form-group">
+                      <label for="manualDesconto">Desconto Desenrola (%)</label>
+                      <div class="input-suffix-wrap">
+                        <input type="number" id="manualDesconto" min="0" max="100" step="0.1" value="77" />
+                        <span class="input-suffix">%</span>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label for="manualJurosPrice">Juros Tabela Price (R$, opcional)</label>
+                      <div class="input-prefix-wrap">
+                        <span class="input-prefix">R$</span>
+                        <input type="number" id="manualJurosPrice" min="0" step="10" placeholder="Auto" />
+                      </div>
+                    </div>
+                    <div class="form-group full">
+                      <label for="manualJurosSimples">Juros Simples (R$, opcional)</label>
+                      <div class="input-prefix-wrap">
+                        <span class="input-prefix">R$</span>
+                        <input type="number" id="manualJurosSimples" min="0" step="10" placeholder="Auto" />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2200,113 +2758,147 @@
           </div>
         </div>
 
-        <!-- Right: Intermediate & Final Results -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Demonstrativo de Cálculos &amp; Resultados</div>
-              <div class="card-subtitle">Comparação Price vs. Juros Simples + Desconto Resolução CG-FIES nº 55/2023</div>
+        <!-- RIGHT COLUMN: RESULTADOS DA REVISÃO -->
+        <div class="split-col split-col-right">
+          <div class="split-head">
+            <h2 class="split-title">Resultados da Revisão</h2>
+            <p class="split-subtitle">Condições recalculadas de acordo com as regras do Desenrola FIES.</p>
+          </div>
+
+          <!-- Hero Economy Banner -->
+          <div class="hero-economy-box">
+            <span class="hero-economy-label">ECONOMIA TOTAL</span>
+            <div class="hero-economy-value" id="outEconomiaTotal">R$ 0,00</div>
+            <span class="hero-economy-sub">Expurgo de juros + Desconto Desenrola FIES</span>
+          </div>
+
+          <!-- Clean 4-Line Summary Ledger -->
+          <div class="result-ledger">
+            <div class="ledger-row">
+              <span class="ledger-label">Saldo Devedor Original</span>
+              <span class="ledger-val" id="outValorBase">R$ 0,00</span>
+            </div>
+            <div class="ledger-row is-deduction">
+              <span class="ledger-label">Economia em Juros</span>
+              <span class="ledger-val">- <span id="outEconomiaJuros">R$ 0,00</span></span>
+            </div>
+            <div class="ledger-row is-deduction">
+              <span class="ledger-label">Desconto Desenrola FIES (<span id="outPctDescontoInline">77%</span>)</span>
+              <span class="ledger-val">- <span id="outValorDesconto">R$ 0,00</span></span>
+            </div>
+            <hr class="ledger-divider" />
+            <div class="ledger-row is-total">
+              <span class="ledger-label">Novo Saldo Devedor</span>
+              <span class="ledger-val" id="outSaldoFinalDescontos">R$ 0,00</span>
             </div>
           </div>
-          <div class="card-body">
-            <div class="sub-heading">
-              <span>Cálculos Intermediários</span>
-              <span class="badge badge-navy" id="badgeRegraTaxa" style="display:none;">3,40% a.a.</span>
-            </div>
-            <div class="data-list">
-              <div class="data-row">
-                <span class="data-label">Taxa de Juros do Contrato (a.a.)</span>
-                <span class="data-val" id="outTaxaJuros">3,40%</span>
-              </div>
-              <div class="data-row">
-                <span class="data-label">Ano Início Estimado da Amortização</span>
-                <span class="data-val" id="outAnoInicio">2019</span>
-              </div>
-              <div class="data-row">
-                <span class="data-label">Meses Já Pagos / Parcelas Restantes</span>
-                <span class="data-val" id="outMesesParcelas">5 pagos / 175 restantes</span>
-              </div>
-              <div class="data-row">
-                <span class="data-label">Valor Base para Cálculo</span>
-                <span class="data-val" id="outValorBase">R$ 21.000,00</span>
-              </div>
-            </div>
 
-            <div class="sub-heading">
-              <span>Comparação de Juros (Price → Simples)</span>
-              <span class="badge badge-gold" id="badgeModoJuros">Método Gauss</span>
-            </div>
-            <div class="data-list">
-              <div class="data-row">
-                <span class="data-label">Total de Juros (Tabela Price)</span>
-                <span class="data-val" id="outJurosPrice">R$ 0,00</span>
+          <!-- Payment Conditions: 2 Side-by-Side Mini-Cards -->
+          <div class="payment-section">
+            <div class="payment-section-title">CONDIÇÕES DE PAGAMENTO</div>
+            <div class="payment-cards-grid">
+              <div class="payment-mini-card">
+                <div class="payment-mini-head">
+                  <span class="payment-mini-label">QTD. DE PARCELAS</span>
+                  <button type="button" class="mini-auto-btn" id="btnAutoParcelas" title="Recalcular quantidade automática pelo mínimo mensal">Auto</button>
+                </div>
+                <div class="payment-input-row">
+                  <input type="number" id="qtdParcelasSimuladas" min="1" max="240" step="1" value="1" aria-label="Quantidade de parcelas simuladas" />
+                  <span class="payment-max-hint">x (máx <span id="outPrazoMaxInline">180</span>)</span>
+                </div>
+                <div class="payment-mini-sub">Base padrão: ~R$ <span id="outParcMinInline">200,00</span>/mês</div>
               </div>
-              <div class="data-row">
-                <span class="data-label">Total de Juros (Juros Simples)</span>
-                <span class="data-val" id="outJurosSimples">R$ 0,00</span>
-              </div>
-              <div class="data-row highlight-green">
-                <span class="data-label">Economia em Juros (Expurgo Anatocismo)</span>
-                <span class="data-val" id="outEconomiaJuros">R$ 0,00</span>
-              </div>
-              <div class="data-row">
-                <span class="data-label">Saldo Devedor após Juros Simples</span>
-                <span class="data-val" id="outSaldoAposJuros">R$ 0,00</span>
-              </div>
-            </div>
 
-            <div class="sub-heading">
-              <span>Desconto DESENROLA FIES</span>
-              <span class="badge badge-green" id="badgeDescontoFaixa">Faixa 77%</span>
-            </div>
-            <div class="data-list">
-              <div class="data-row">
-                <span class="data-label">Percentual de Desconto Aplicado</span>
-                <span class="data-val" id="outPercentualDesconto">77,0%</span>
-              </div>
-              <div class="data-row highlight-green">
-                <span class="data-label">Valor do Desconto DESENROLA</span>
-                <span class="data-val" id="outValorDesconto">R$ 0,00</span>
-              </div>
-              <div class="data-row highlight-gold">
-                <span class="data-label">ECONOMIA TOTAL (Juros + Desenrola)</span>
-                <span class="data-val" id="outEconomiaTotal">R$ 0,00</span>
-              </div>
-              <div class="data-row highlight-navy">
-                <span class="data-label">SALDO FINAL APÓS DESCONTOS</span>
-                <span class="data-val" id="outSaldoFinalDescontos">R$ 0,00</span>
+              <div class="payment-mini-card">
+                <div class="payment-mini-head">
+                  <span class="payment-mini-label">VALOR DA PARCELA</span>
+                </div>
+                <div class="payment-mini-value" id="outValorParcelaSimulada">R$ 0,00</div>
+                <div class="payment-mini-sub" id="outParcelasDetalhe">1 parcela mensal</div>
               </div>
             </div>
+          </div>
 
-            <div class="sub-heading">
-              <span>Quitação À Vista (Desenrola) vs. Parcelamento</span>
-            </div>
-            <div class="data-list">
-              <div class="data-row highlight-green">
-                <span class="data-label">Quitação À Vista c/ Desconto DESENROLA</span>
-                <span class="data-val" id="outQuitacaoVista">R$ 0,00</span>
+          <!-- Collapsible Intermediate Calculations & Rules -->
+          <div class="collapse-box">
+            <button type="button" class="collapse-toggle-btn" id="btnToggleIntermCalc" aria-expanded="false">
+              <span>Ver cálculos intermediários &amp; regras Desenrola</span>
+              <span id="intermCalcIcon">▾</span>
+            </button>
+            <div class="collapse-panel" id="intermCalcPanel">
+              <div class="sub-heading" style="margin-top:4px;">
+                <span>Cálculos Intermediários</span>
+                <span class="badge badge-navy" id="badgeRegraTaxa">3,40% a.a.</span>
               </div>
-              <div class="data-row">
-                <span class="data-label">Parcelamento Pós-Descontos (Máx. <span id="outPrazoMaxTxt">180</span>x · Mín. R$ <span id="outParcMinTxt">200,00</span>)</span>
-                <span class="data-val" id="outQtdParcelas">0 parcelas</span>
+              <div class="data-list">
+                <div class="data-row">
+                  <span class="data-label">Taxa de Juros do Contrato (a.a.)</span>
+                  <span class="data-val" id="outTaxaJuros">3,40%</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Ano Início Estimado da Amortização</span>
+                  <span class="data-val" id="outAnoInicio">2019</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Meses Já Pagos / Parcelas Restantes</span>
+                  <span class="data-val" id="outMesesParcelas">0 pagos / 180 restantes</span>
+                </div>
               </div>
-              <div class="data-row">
-                <span class="data-label">Estrutura das Parcelas (c/ Residual se houver)</span>
-                <span class="data-val" id="outValorParcela">R$ 0,00</span>
-              </div>
-              <div class="data-row">
-                <span class="data-label">Parcelamento Desenrola (até 150x · s/ desconto à vista)</span>
-                <span class="data-val" id="outParcelamento150x">150x de R$ 0,00</span>
-              </div>
-            </div>
 
-            <div class="legal-box">
-              <h4>Parâmetros Importantes (FIES / Desenrola)</h4>
-              <ul>
-                <li><strong>Contratos elegíveis (Desenrola):</strong> Contratos celebrados até 2017 em fase de amortização (Resolução CG-FIES nº 55/2023).</li>
-                <li><strong>Faixas oficiais:</strong> 12% à vista (adimplentes ou &gt;90d), 77% (&gt;360d sem CadÚnico), 92% (&gt;360d com CadÚnico/Auxílio) e 99% (&gt;5 anos atraso + CadÚnico).</li>
-                <li><strong>Parcelamento:</strong> Parcela mínima de R$ 200,00; prazo máximo de 180 meses (ou até 150x no Desenrola parcelado com perdão de 100% de juros e multas).</li>
-              </ul>
+              <div class="sub-heading">
+                <span>Comparação de Juros (Price → Simples)</span>
+                <span class="badge badge-gold" id="badgeModoJuros">Método Gauss</span>
+              </div>
+              <div class="data-list">
+                <div class="data-row">
+                  <span class="data-label">Total de Juros (Tabela Price)</span>
+                  <span class="data-val" id="outJurosPrice">R$ 0,00</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Total de Juros (Juros Simples)</span>
+                  <span class="data-val" id="outJurosSimples">R$ 0,00</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Saldo Devedor após Juros Simples</span>
+                  <span class="data-val" id="outSaldoAposJuros">R$ 0,00</span>
+                </div>
+              </div>
+
+              <div class="sub-heading">
+                <span>Enquadramento &amp; Parcelamento Oficial</span>
+                <span class="badge badge-green" id="badgeDescontoFaixa">Faixa 77%</span>
+              </div>
+              <div class="data-list">
+                <div class="data-row">
+                  <span class="data-label">Percentual Desenrola Aplicado</span>
+                  <span class="data-val" id="outPercentualDesconto">77,0%</span>
+                </div>
+                <div class="data-row highlight-green">
+                  <span class="data-label">Quitação À Vista c/ Desconto DESENROLA</span>
+                  <span class="data-val" id="outQuitacaoVista">R$ 0,00</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Plano Automático (Máx. <span id="outPrazoMaxTxt">180</span>x · Mín. R$ <span id="outParcMinTxt">200,00</span>)</span>
+                  <span class="data-val" id="outQtdParcelas">0 parcelas</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Estrutura Automática das Parcelas</span>
+                  <span class="data-val" id="outValorParcela">R$ 0,00</span>
+                </div>
+                <div class="data-row">
+                  <span class="data-label">Parcelamento Desenrola (até 150x · s/ desconto à vista)</span>
+                  <span class="data-val" id="outParcelamento150x">150x de R$ 0,00</span>
+                </div>
+              </div>
+
+              <div class="legal-box" style="margin-top:10px;">
+                <h4>Parâmetros Importantes (FIES / Desenrola)</h4>
+                <ul>
+                  <li><strong>Contratos elegíveis (Desenrola):</strong> Contratos celebrados até 2017 em fase de amortização (Resolução CG-FIES nº 55/2023).</li>
+                  <li><strong>Faixas oficiais:</strong> 12% à vista (adimplentes ou &gt;90d), 77% (&gt;360d sem CadÚnico), 92% (&gt;360d com CadÚnico/Auxílio) e 99% (&gt;5 anos atraso + CadÚnico).</li>
+                  <li><strong>Parcelamento:</strong> Parcela mínima de R$ 200,00; prazo máximo de 180 meses (ou até 150x no Desenrola parcelado com perdão de 100% de juros e multas).</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -3045,6 +3637,8 @@
         return { jurosPrice, jurosSimples };
       }
 
+      let manualInstallmentCount = false;
+
       // Toggle UI states
       function syncToggleStates() {
         const manualOn = $('toggleManualContrato').checked;
@@ -3057,6 +3651,38 @@
 
         const segMode = $('segUsarNoResumo').value;
         $('segValorResumoManualGroup').style.display = segMode === 'MANUAL' ? 'flex' : 'none';
+
+        // Sync Situação do Contrato segmented pills
+        const sitRaw = $('situacaoContrato').value;
+        const sitGroupVal = sitRaw === 'ADIMPLENTE' ? 'ADIMPLENTE' : 'INADIMPLENTE';
+        document.querySelectorAll('#segSituacaoGroup .seg-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.sit === sitGroupVal);
+        });
+
+        // Sync Condição do Benefício segmented pills
+        const cadVal = $('cadUnico').value;
+        let activeTier = '';
+        if (manualOn) {
+          const pctManual = Math.round(parseFloat($('manualDesconto').value) || 0);
+          if ([12, 77, 92, 99].includes(pctManual)) activeTier = String(pctManual);
+        } else if (sitRaw === 'ADIMPLENTE' || sitRaw === 'INADIMPLENTE_90') {
+          activeTier = '12';
+        } else if (sitRaw === 'INADIMPLENTE_5ANOS' && cadVal === 'SIM') {
+          activeTier = '99';
+        } else if (sitRaw === 'INADIMPLENTE_360' && cadVal === 'SIM') {
+          activeTier = '92';
+        } else {
+          activeTier = '77';
+        }
+        document.querySelectorAll('#segBeneficioGroup .seg-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tier === activeTier);
+        });
+
+        // Sync Quick Seguro Prestamista cards
+        const segManualOn = segMode === 'MANUAL';
+        const segManualValNow = Math.round(parseFloat($('segValorManualResumo').value) || 0);
+        $('quickSeguroRegular').classList.toggle('active', segManualOn && segManualValNow === 4500);
+        $('quickSeguroMedicina').classList.toggle('active', segManualOn && segManualValNow === 15000);
       }
 
       function calculateAndRender() {
@@ -3187,16 +3813,41 @@
         $('outSaldoAposJuros').textContent = fmtBRL(saldoAposJuros);
 
         $('badgeDescontoFaixa').textContent = desenrola.desc;
+        const pctRound = Math.round(desenrola.pct * 1000) / 10;
+        const pctCompact = Number.isInteger(pctRound) ? `${pctRound}%` : fmtPct(desenrola.pct * 100);
         $('badgeTab1').textContent = Math.round(desenrola.pct * 100) + '%';
         $('outPercentualDesconto').textContent = fmtPct(desenrola.pct * 100);
+        $('outPctDescontoInline').textContent = pctCompact;
         $('outValorDesconto').textContent = fmtBRL(valorDesconto);
         $('outEconomiaTotal').textContent = fmtBRL(economiaTotal);
         $('outSaldoFinalDescontos').textContent = fmtBRL(saldoFinalDescontos);
         $('outQuitacaoVista').textContent = fmtBRL(saldoFinalDescontos);
         $('outPrazoMaxTxt').textContent = prazoMax;
+        $('outPrazoMaxInline').textContent = prazoMax;
         $('outParcMinTxt').textContent = parcelaMinima.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
-        $('outQtdParcelas').textContent = planPosDescontos.label;
-        $('outValorParcela').textContent = planPosDescontos.estrutura;
+        $('outParcMinInline').textContent = parcelaMinima.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+
+        // Payment conditions mini-cards (editable installment count + recalculated monthly value)
+        const qSim = manualInstallmentCount
+          ? Math.max(1, Math.min(prazoMax, parseInt($('qtdParcelasSimuladas').value, 10) || 1))
+          : Math.max(1, planPosDescontos.qtd || 1);
+        $('qtdParcelasSimuladas').max = prazoMax;
+        if (!manualInstallmentCount || parseInt($('qtdParcelasSimuladas').value, 10) !== qSim) {
+          $('qtdParcelasSimuladas').value = qSim;
+        }
+        const valSim = saldoFinalDescontos > 0 ? (saldoFinalDescontos / qSim) : 0;
+        $('outValorParcelaSimulada').textContent = fmtBRL(valSim);
+        if (saldoFinalDescontos <= 0) {
+          $('outParcelasDetalhe').textContent = 'Saldo zerado / quitado';
+        } else if (manualInstallmentCount) {
+          $('outParcelasDetalhe').textContent = `${qSim} ${qSim === 1 ? 'parcela mensal' : 'parcelas mensais'}`;
+        } else {
+          $('outParcelasDetalhe').textContent = planPosDescontos.estrutura;
+        }
+        $('btnAutoParcelas').style.opacity = manualInstallmentCount ? '1' : '0.6';
+
+        $('outQtdParcelas').textContent = manualInstallmentCount ? `${qSim} parcelas` : planPosDescontos.label;
+        $('outValorParcela').textContent = manualInstallmentCount ? `${qSim}x de ${fmtBRL(valSim)}` : planPosDescontos.estrutura;
         $('outParcelamento150x').textContent = plan150x.estrutura;
 
         // 2. Seguro Prestamista
@@ -3616,8 +4267,91 @@
         updateCasesBadge();
       });
 
+      // Split Card Redesign: Segmented Pills, Quick Seguro Cards, Editable Installments & Collapsibles
+      document.querySelectorAll('#segBeneficioGroup .seg-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tier = btn.dataset.tier;
+          $('toggleManualContrato').checked = false;
+          if (tier === '12') {
+            if ($('situacaoContrato').value !== 'INADIMPLENTE_90') {
+              $('situacaoContrato').value = 'ADIMPLENTE';
+            }
+            $('cadUnico').value = 'NAO';
+          } else if (tier === '77') {
+            $('situacaoContrato').value = 'INADIMPLENTE_360';
+            $('cadUnico').value = 'NAO';
+          } else if (tier === '92') {
+            $('situacaoContrato').value = 'INADIMPLENTE_360';
+            $('cadUnico').value = 'SIM';
+          } else if (tier === '99') {
+            $('situacaoContrato').value = 'INADIMPLENTE_5ANOS';
+            $('cadUnico').value = 'SIM';
+          }
+          calculateAndRender();
+        });
+      });
+
+      document.querySelectorAll('#segSituacaoGroup .seg-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sit = btn.dataset.sit;
+          $('toggleManualContrato').checked = false;
+          if (sit === 'ADIMPLENTE') {
+            $('situacaoContrato').value = 'ADIMPLENTE';
+            $('cadUnico').value = 'NAO';
+          } else {
+            const cur = $('situacaoContrato').value;
+            if (cur === 'ADIMPLENTE') {
+              $('situacaoContrato').value = 'INADIMPLENTE_360';
+            }
+          }
+          calculateAndRender();
+        });
+      });
+
+      $('quickSeguroRegular').addEventListener('click', () => {
+        $('segUsarNoResumo').value = 'MANUAL';
+        $('segValorManualResumo').value = 4500;
+        $('presetRegular').classList.remove('selected');
+        $('presetMedicina').classList.remove('selected');
+        calculateAndRender();
+        showToast('Restituição Seguro (Cursos Regulares: R$ 4.500,00) aplicada ao resumo.');
+      });
+
+      $('quickSeguroMedicina').addEventListener('click', () => {
+        $('segUsarNoResumo').value = 'MANUAL';
+        $('segValorManualResumo').value = 15000;
+        $('presetRegular').classList.remove('selected');
+        $('presetMedicina').classList.remove('selected');
+        calculateAndRender();
+        showToast('Restituição Seguro (Medicina: R$ 15.000,00) aplicada ao resumo.');
+      });
+
+      $('btnGoTabSeguro').addEventListener('click', () => activateTab('tab-seguro', true));
+
+      $('qtdParcelasSimuladas').addEventListener('input', () => {
+        manualInstallmentCount = true;
+        calculateAndRender();
+      });
+
+      $('btnAutoParcelas').addEventListener('click', () => {
+        manualInstallmentCount = false;
+        calculateAndRender();
+      });
+
+      function setupCollapseToggle(btnId, panelId, iconId) {
+        $(btnId).addEventListener('click', () => {
+          const panel = $(panelId);
+          const isOpen = panel.classList.toggle('open');
+          $(btnId).setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          $(iconId).textContent = isOpen ? '▴' : '▾';
+        });
+      }
+      setupCollapseToggle('btnToggleAdvancedParams', 'advancedParamsPanel', 'advancedParamsIcon');
+      setupCollapseToggle('btnToggleIntermCalc', 'intermCalcPanel', 'intermCalcIcon');
+
       function resetDefaults() {
         activeCaseId = null;
+        manualInstallmentCount = false;
         $('anoContrato').value = '2014';
         $('saldoDevedor').value = 65000;
         $('dataAtual').value = new Date().toISOString().slice(0, 10);
